@@ -141,7 +141,7 @@ html, body {
   padding: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
   line-height: 1.45;
 }
@@ -209,15 +209,24 @@ html[data-theme="dark"] .auth-field-vignette {
   background: radial-gradient(circle at 50% 45%, rgba(52, 211, 153, 0.05) 0%, rgba(2, 10, 6, 0.42) 100%);
 }
 
-.auth-theme-btn {
+.auth-top-controls {
   position: fixed;
   top: 16px;
   right: 16px;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   z-index: 5;
+}
+
+.auth-lang-btn {
+  height: 44px;
+  min-width: 52px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
   background: rgba(255, 255, 255, 0.42);
   backdrop-filter: blur(22px) saturate(190%);
   -webkit-backdrop-filter: blur(22px) saturate(190%);
@@ -225,6 +234,37 @@ html[data-theme="dark"] .auth-field-vignette {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     0 8px 24px rgba(10, 34, 20, 0.14);
+}
+
+html[data-theme="dark"] .auth-lang-btn {
+  background: rgba(14, 34, 24, 0.48);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: var(--text);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 10px 26px rgba(0, 0, 0, 0.4);
+}
+
+.auth-theme-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(22px) saturate(190%);
+  -webkit-backdrop-filter: blur(22px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 24px rgba(10, 34, 20, 0.14);
+}
+
+.lang-toggle-btn {
+  min-width: 46px;
+  padding: 8px 11px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
 }
 
 html[data-theme="dark"] .auth-theme-btn {
@@ -3364,6 +3404,7 @@ html[data-theme="dark"] .bottom-nav-item.active {
   .topbar-actions { gap: 6px; }
   .brand-mark.sm { width: 42px; height: 42px; border-radius: 12px; }
   #themeToggleBtn { width: 38px; height: 38px; padding: 0; }
+  .lang-toggle-btn { height: 38px; min-width: 42px; padding: 0 8px; font-size: 0.72rem; }
   #quickActionBtn { padding: 8px 11px; font-size: 0.8rem; }
   .page-title { font-size: 1.18rem; }
   .advisory-title { font-size: 1.2rem; }

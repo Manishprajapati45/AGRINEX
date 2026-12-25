@@ -10,7 +10,7 @@
 
   const DEFAULT_STATE = {
     settings: {
-      userName: "Manish",
+      userName: "Farmer",
       farmName: "Green Valley Farm",
       location: "Nashik, India",
       lat: 19.9975,
@@ -20,7 +20,8 @@
       areaUnit: "ha",     // "ha" | "ac"
       dailyBudgetL: 4500,
       autoMode: true,
-      theme: "light"      // "light" | "dark"
+      theme: "light",     // "light" | "dark"
+      lang: "en"          // "en" | "hi" | "hinglish"
     },
     zones: [
       {
@@ -649,10 +650,17 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return clone(DEFAULT_STATE);
       const parsed = JSON.parse(raw);
+      const mergedSettings = { ...clone(DEFAULT_STATE.settings), ...(parsed.settings || {}) };
+      if (!mergedSettings.userName || mergedSettings.userName === "Manish") {
+        mergedSettings.userName = "Farmer";
+      }
+      if (!["en", "hi", "hinglish"].includes(mergedSettings.lang)) {
+        mergedSettings.lang = "en";
+      }
       return {
         ...clone(DEFAULT_STATE),
         ...parsed,
-        settings: { ...clone(DEFAULT_STATE.settings), ...(parsed.settings || {}) },
+        settings: mergedSettings,
         monthlyWater: Array.isArray(parsed.monthlyWater) && parsed.monthlyWater.length
           ? parsed.monthlyWater
           : clone(DEFAULT_STATE.monthlyWater)
@@ -668,6 +676,577 @@
     } catch {
       // Ignore storage quota issues in restricted browsers
     }
+  }
+
+  /* ------------------------------------------------------------------
+     Internationalization (English / हिन्दी / Hinglish)
+     ------------------------------------------------------------------ */
+  const I18N = {
+    en: {
+      lang_btn: "हिं",
+      lang_name: "English",
+      default_farmer: "Farmer",
+      // Auth
+      auth_tagline: "Smart Farming, Weather & AI Crop Care",
+      auth_signin: "Sign In",
+      auth_signup: "Create Account",
+      auth_full_name: "Full Name",
+      auth_farm_name: "Farm Name",
+      auth_contact: "Email or Phone Number",
+      auth_password: "Password",
+      auth_remember: "Keep me signed in",
+      auth_forgot: "Forgot password?",
+      auth_submit_in: "Sign In to AGRINEX",
+      auth_submit_up: "Create Account",
+      auth_or: "or",
+      auth_demo: "Continue as Demo Farmer",
+      // Nav & Dock
+      nav_overview: "Overview",
+      nav_weather: "Weather",
+      nav_ai_scan: "AI Scan",
+      nav_schedules: "Schedules",
+      nav_crops: "Crops & Fields",
+      nav_help: "Help",
+      nav_profile: "Profile",
+      dock_home: "Home",
+      dock_weather: "Weather",
+      dock_ai_scan: "AI Scan",
+      dock_schedule: "Schedule",
+      dock_profile: "Profile",
+      // Header actions
+      day: "Day",
+      dark: "Dark",
+      new_schedule: "New Schedule",
+      clear_scan: "Clear Scan",
+      add_zone: "Add Zone",
+      add_crop: "Add Crop",
+      clear_alerts: "Clear Alerts",
+      reset_demo: "Reset Demo",
+      open_ai_scan: "AI Scan",
+      // Page Titles / Subtitles
+      title_ai_scan: "AI Crop Scan",
+      sub_ai_scan: "Upload crop, leaf, or soil photo for condition & solution",
+      title_irrigation: "Irrigation Control",
+      sub_irrigation: "Manage valves, moisture thresholds & watering timers",
+      title_schedules: "Watering Schedules",
+      sub_schedules: "Automated irrigation programs by day and zone",
+      title_crops: "Crops & Fields",
+      sub_crops: "Track planting dates, growth stages & moisture bands",
+      title_weather: "Weather",
+      sub_weather_live: "Live forecast",
+      title_help: "Help & Guide",
+      sub_help: "How to use AGRINEX in simple words",
+      title_profile: "Profile",
+      sub_profile: "Account, farm details, units & preferences",
+      // Pump card
+      pump_idle: "Main Pump Idle",
+      pump_running_suffix: "Running",
+      // Home / Overview
+      weather_forecast: "Weather Forecast",
+      soil_temperature: "Soil Temperature",
+      seven_day_forecast: "7-Day Forecast",
+      live_weather: "Live Weather",
+      weather: "Weather",
+      et0_loss: "ET0 Loss",
+      budget: "Budget",
+      rain: "rain",
+      low: "Low",
+      demand_high: "High crop demand",
+      demand_low: "Low crop demand",
+      demand_mod: "Moderate crop demand",
+      field_hydration: "Field Hydration",
+      avg_soil_moisture: "Avg. Soil Moisture",
+      moisture: "Moisture",
+      target_avg: "Target Avg",
+      balanced: "Balanced",
+      consumption_trend: "Consumption Trend",
+      monthly_water_usage: "Monthly Water Usage",
+      water_need: "Water Need",
+      usage_hr: "Usage / hr",
+      rainfall: "Rainfall",
+      budget_hr: "Budget / hr",
+      irrigation_guide: "Irrigation Guide",
+      irrigation_zone: "Irrigation Zone",
+      all_controls: "All Controls",
+      no_water_needed: "No Water Needed",
+      watering_active: "Watering Active",
+      water_needed_now: "Water Needed Now",
+      water_needed_soon: "Water Needed Soon",
+      need_water_q: "Need Water?",
+      when_q: "When?",
+      duration: "Duration",
+      yes: "Yes",
+      no: "No",
+      now: "Now",
+      running: "Running",
+      stop_watering: "Stop Watering",
+      start_watering_2hr: "Start Watering (2 hr)",
+      open_controls: "Open Controls",
+      change_time: "Change Time",
+      automation: "Automation",
+      upcoming_schedules: "Upcoming Schedules",
+      manage: "Manage",
+      daily: "Daily",
+      // Weather View
+      search_city_ph: "Search city or village...",
+      search: "Search",
+      use_gps: "Use GPS",
+      refresh: "Refresh",
+      updating: "Updating...",
+      live: "Live",
+      sample_data: "Sample Data",
+      humidity: "Humidity",
+      wind: "Wind",
+      rain_chance: "Rain Chance",
+      uv_index: "UV Index",
+      hourly_forecast: "Hourly Forecast",
+      hourly_sub: "Temperature & rain probability for upcoming hours",
+      weather_alerts: "Weather Alerts",
+      alerts_sub: "Rain advisories and field threshold warnings",
+      clear_acknowledged: "Clear Acknowledged",
+      acknowledge: "Acknowledge",
+      done: "Done",
+      // AI Scan View
+      upload_photo_title: "Upload Crop / Soil Photo",
+      upload_photo_sub: "JPG, PNG, or WebP · Auto-compressed for fast upload",
+      tap_to_upload: "Tap to take photo or upload",
+      upload_hint: "Best results: close-up leaf, stem, fruit, or soil in daylight",
+      crop_subject: "Crop / Subject (Optional)",
+      crop_subject_ph: "e.g. Tomato leaf, Wheat",
+      response_lang: "Response Language",
+      change_photo: "Change Photo",
+      choose_photo: "Choose Photo",
+      analyze_ai: "Analyze with AI",
+      analyzing: "Analyzing...",
+      ai_diag_title: "AI Diagnosis & Solution",
+      ai_diag_sub: "Instant analysis of condition, cause & practical steps",
+      confidence: "Confidence",
+      healthy: "Healthy",
+      severity: "Severity",
+      symptoms_obs: "Symptoms Observed",
+      likely_cause: "Likely Cause",
+      rec_solution: "Recommended Solution",
+      irr_advice: "Irrigation Advice",
+      prevention: "Prevention",
+      ai_disclaimer: "Note: AI suggestions are guidance only. Confirm severe crop diseases or chemical treatments with a local agronomist.",
+      upload_start: "Upload a photo to get started",
+      upload_start_sub: "Select a clear crop, leaf, fruit, or soil photo for instant condition & solution suggestions.",
+      ai_temp_unavail: "AI crop analysis is temporarily unavailable. Please try again shortly.",
+      recent_scans: "Recent Scans",
+      recent_scans_sub: "Saved locally on this device",
+      clear_history: "Clear History",
+      no_scans_yet: "No scans yet",
+      no_scans_sub: "Completed photo analyses will appear here.",
+      // Profile View
+      profile_title: "Profile & Preferences",
+      profile_sub: "Changes save automatically and update all readouts immediately.",
+      app_language: "App Language",
+      your_name: "Your Name (shown in header)",
+      farm_name: "Farm Name",
+      location_sector: "Location / Sector",
+      temp_unit: "Temperature Unit",
+      vol_unit: "Water Volume Unit",
+      area_unit: "Field Area Unit",
+      daily_budget: "Daily Water Budget (Liters)",
+      auto_mode_title: "Auto-Mode (Rain Skip)",
+      auto_mode_sub: "Pause outdoor irrigation schedules automatically during rain advisories.",
+      sign_out: "Sign Out",
+      reset_demo_data: "Reset Demo Data",
+      save_profile: "Save Profile",
+      help_quick_links: "Help & Quick Links",
+      help_quick_sub: "Need help using AGRINEX? Open the simple guide or jump right into a section:",
+      open_help_guide: "Open Help Guide",
+      open_crops: "Open Crops & Fields",
+      open_weather: "Open Weather",
+      open_ai_scan: "Open AI Scan"
+    },
+    hi: {
+      lang_btn: "EN",
+      lang_name: "हिन्दी",
+      default_farmer: "किसान",
+      auth_tagline: "स्मार्ट खेती, मौसम और AI फसल देखभाल",
+      auth_signin: "साइन इन",
+      auth_signup: "नया खाता बनाएं",
+      auth_full_name: "पूरा नाम",
+      auth_farm_name: "खेत का नाम",
+      auth_contact: "ईमेल या मोबाइल नंबर",
+      auth_password: "पासवर्ड",
+      auth_remember: "लॉग इन रखें",
+      auth_forgot: "पासवर्ड भूल गए?",
+      auth_submit_in: "AGRINEX में लॉग इन करें",
+      auth_submit_up: "खाता बनाएं",
+      auth_or: "या",
+      auth_demo: "डेमो किसान के रूप में जारी रखें",
+      nav_overview: "होम",
+      nav_weather: "मौसम",
+      nav_ai_scan: "AI स्कैन",
+      nav_schedules: "शेड्यूल",
+      nav_crops: "फसल व खेत",
+      nav_help: "मदद",
+      nav_profile: "प्रोफाइल",
+      dock_home: "होम",
+      dock_weather: "मौसम",
+      dock_ai_scan: "AI स्कैन",
+      dock_schedule: "शेड्यूल",
+      dock_profile: "प्रोफाइल",
+      day: "दिन",
+      dark: "डार्क",
+      new_schedule: "नया शेड्यूल",
+      clear_scan: "स्कैन साफ करें",
+      add_zone: "ज़ोन जोड़ें",
+      add_crop: "फसल जोड़ें",
+      clear_alerts: "अलर्ट हटाएं",
+      reset_demo: "रीसेट",
+      open_ai_scan: "AI स्कैन",
+      title_ai_scan: "AI फसल स्कैन",
+      sub_ai_scan: "फसल, पत्ती या मिट्टी की फोटो अपलोड करें",
+      title_irrigation: "सिंचाई नियंत्रण",
+      sub_irrigation: "वाल्व, नमी सीमा और टाइमर मैनेज करें",
+      title_schedules: "सिंचाई शेड्यूल",
+      sub_schedules: "दिन और ज़ोन के अनुसार ऑटो सिंचाई",
+      title_crops: "फसल व खेत",
+      sub_crops: "बुवाई तारीख, अवस्था और नमी की जानकारी",
+      title_weather: "मौसम",
+      sub_weather_live: "लाइव पूर्वानुमान",
+      title_help: "मदद व गाइड",
+      sub_help: "आसान शब्दों में AGRINEX इस्तेमाल करना सीखें",
+      title_profile: "प्रोफाइल",
+      sub_profile: "खाता, खेत का विवरण, यूनिट और भाषा",
+      pump_idle: "मुख्य पंप बंद है",
+      pump_running_suffix: "चालू",
+      weather_forecast: "मौसम पूर्वानुमान",
+      soil_temperature: "मिट्टी का तापमान",
+      seven_day_forecast: "7-दिन का मौसम",
+      live_weather: "लाइव मौसम",
+      weather: "मौसम",
+      et0_loss: "वाष्पीकरण (ET0)",
+      budget: "जल बजट",
+      rain: "बारिश",
+      low: "न्यूनतम",
+      demand_high: "पानी की अधिक मांग",
+      demand_low: "पानी की कम मांग",
+      demand_mod: "सामान्य मांग",
+      field_hydration: "खेत की नमी",
+      avg_soil_moisture: "औसत मिट्टी नमी",
+      moisture: "नमी",
+      target_avg: "लक्ष्य औसत",
+      balanced: "संतुलित",
+      consumption_trend: "जल उपयोग ट्रेंड",
+      monthly_water_usage: "मासिक जल उपयोग",
+      water_need: "पानी की जरूरत",
+      usage_hr: "उपयोग / घंटा",
+      rainfall: "वर्षा",
+      budget_hr: "बजट / घंटा",
+      irrigation_guide: "सिंचाई गाइड",
+      irrigation_zone: "सिंचाई ज़ोन",
+      all_controls: "सभी नियंत्रण",
+      no_water_needed: "पानी की जरूरत नहीं",
+      watering_active: "सिंचाई चालू है",
+      water_needed_now: "अभी पानी दें",
+      water_needed_soon: "जल्द पानी दें",
+      need_water_q: "पानी चाहिए?",
+      when_q: "कब दें?",
+      duration: "समय",
+      yes: "हाँ",
+      no: "नहीं",
+      now: "अभी",
+      running: "चालू",
+      stop_watering: "पानी बंद करें",
+      start_watering_2hr: "पानी चालू करें (2 घंटे)",
+      open_controls: "कंट्रोल खोलें",
+      change_time: "समय बदलें",
+      automation: "ऑटोमेशन",
+      upcoming_schedules: "आगामी शेड्यूल",
+      manage: "मैनेज करें",
+      daily: "रोज़ाना",
+      search_city_ph: "शहर या गाँव खोजें...",
+      search: "खोजें",
+      use_gps: "GPS लोकेशन",
+      refresh: "रिफ्रेश",
+      updating: "अपडेट हो रहा...",
+      live: "लाइव",
+      sample_data: "सैंपल डेटा",
+      humidity: "नमी (Humidity)",
+      wind: "हवा",
+      rain_chance: "बारिश संभावना",
+      uv_index: "UV इंडेक्स",
+      hourly_forecast: "प्रति घंटा मौसम",
+      hourly_sub: "आने वाले घंटों का तापमान और बारिश संभावना",
+      weather_alerts: "मौसम अलर्ट",
+      alerts_sub: "बारिश की चेतावनी और खेत के सुझाव",
+      clear_acknowledged: "हटाएं",
+      acknowledge: "ठीक है",
+      done: "पूर्ण",
+      upload_photo_title: "फसल / मिट्टी की फोटो अपलोड करें",
+      upload_photo_sub: "JPG, PNG या WebP · तेज़ अपलोड के लिए ऑटो-कंप्रेस",
+      tap_to_upload: "फोटो खींचें या अपलोड करें",
+      upload_hint: "बेहतर परिणाम: दिन की रोशनी में पत्ती, फल या मिट्टी की साफ फोटो लें",
+      crop_subject: "फसल का नाम (वैकल्पिक)",
+      crop_subject_ph: "जैसे: टमाटर, गेहूँ",
+      response_lang: "जवाब की भाषा",
+      change_photo: "फोटो बदलें",
+      choose_photo: "फोटो चुनें",
+      analyze_ai: "AI से जांचें",
+      analyzing: "जांच हो रही है...",
+      ai_diag_title: "AI रिपोर्ट और उपाय",
+      ai_diag_sub: "बीमारी, कारण और आसान समाधान की तुरंत जानकारी",
+      confidence: "सटीकता",
+      healthy: "स्वस्थ",
+      severity: "गंभीरता",
+      symptoms_obs: "दिखे गए लक्षण",
+      likely_cause: "संभावित कारण",
+      rec_solution: "सुझाया गया उपाय",
+      irr_advice: "सिंचाई सलाह",
+      prevention: "बचाव के उपाय",
+      ai_disclaimer: "नोट: AI सुझाव केवल मार्गदर्शन के लिए हैं। गंभीर बीमारी या दवा के लिए स्थानीय कृषि विशेषज्ञ से सलाह लें।",
+      upload_start: "शुरू करने के लिए फोटो अपलोड करें",
+      upload_start_sub: "तुरंत रिपोर्ट और समाधान पाने के लिए फसल, पत्ती या मिट्टी की साफ फोटो चुनें।",
+      ai_temp_unavail: "AI सेवा अभी अस्थायी रूप से उपलब्ध नहीं है। थोड़ी देर में पुनः प्रयास करें।",
+      recent_scans: "पिछले स्कैन",
+      recent_scans_sub: "इस डिवाइस पर सुरक्षित",
+      clear_history: "इतिहास साफ करें",
+      no_scans_yet: "अभी कोई स्कैन नहीं",
+      no_scans_sub: "जांची गई फोटो यहाँ दिखाई देंगी।",
+      profile_title: "प्रोफाइल और भाषा",
+      profile_sub: "बदलाव अपने आप सेव हो जाते हैं।",
+      app_language: "ऐप की भाषा (Language)",
+      your_name: "आपका नाम (हेडर में दिखेगा)",
+      farm_name: "खेत का नाम",
+      location_sector: "स्थान / गाँव",
+      temp_unit: "तापमान इकाई",
+      vol_unit: "पानी की इकाई",
+      area_unit: "क्षेत्रफल इकाई",
+      daily_budget: "दैनिक जल बजट (लीटर)",
+      auto_mode_title: "ऑटो-मोड (बारिश रोक)",
+      auto_mode_sub: "बारिश की संभावना होने पर बाहरी सिंचाई शेड्यूल अपने आप रोकें।",
+      sign_out: "लॉग आउट",
+      reset_demo_data: "डेटा रीसेट करें",
+      save_profile: "प्रोफाइल सेव करें",
+      help_quick_links: "मदद और शॉर्टकट",
+      help_quick_sub: "ऐप सीखने के लिए मदद गाइड खोलें या सीधे किसी सेक्शन पर जाएं:",
+      open_help_guide: "मदद गाइड खोलें",
+      open_crops: "फसल व खेत खोलें",
+      open_weather: "मौसम खोलें",
+      open_ai_scan: "AI स्कैन खोलें"
+    },
+    hinglish: {
+      lang_btn: "HI-EN",
+      lang_name: "Hinglish",
+      default_farmer: "Farmer",
+      auth_tagline: "Smart Kheti, Mausam aur AI Fasal Care",
+      auth_signin: "Sign In",
+      auth_signup: "Naya Account",
+      auth_full_name: "Poora Naam",
+      auth_farm_name: "Khet ka Naam",
+      auth_contact: "Email ya Phone Number",
+      auth_password: "Password",
+      auth_remember: "Signed in rakho",
+      auth_forgot: "Password bhool gaye?",
+      auth_submit_in: "AGRINEX mein Sign In",
+      auth_submit_up: "Account Banao",
+      auth_or: "ya",
+      auth_demo: "Demo Farmer se aage badho",
+      nav_overview: "Home",
+      nav_weather: "Mausam",
+      nav_ai_scan: "AI Scan",
+      nav_schedules: "Schedule",
+      nav_crops: "Fasal & Khet",
+      nav_help: "Help",
+      nav_profile: "Profile",
+      dock_home: "Home",
+      dock_weather: "Mausam",
+      dock_ai_scan: "AI Scan",
+      dock_schedule: "Schedule",
+      dock_profile: "Profile",
+      day: "Day",
+      dark: "Dark",
+      new_schedule: "Naya Schedule",
+      clear_scan: "Clear Scan",
+      add_zone: "Add Zone",
+      add_crop: "Fasal Jodo",
+      clear_alerts: "Alerts Hatao",
+      reset_demo: "Reset",
+      open_ai_scan: "AI Scan",
+      title_ai_scan: "AI Fasal Scan",
+      sub_ai_scan: "Fasal, patti ya mitti ki photo upload karo",
+      title_irrigation: "Sinchai Control",
+      sub_irrigation: "Valves, nami aur timer manage karo",
+      title_schedules: "Paani Schedule",
+      sub_schedules: "Automatic sinchai time aur din set karo",
+      title_crops: "Fasal & Khet",
+      sub_crops: "Buvai date, stage aur nami info",
+      title_weather: "Mausam",
+      sub_weather_live: "Live forecast",
+      title_help: "Help & Guide",
+      sub_help: "Aasan shabdon mein AGRINEX seekho",
+      title_profile: "Profile",
+      sub_profile: "Naam, khet, units aur bhasha",
+      pump_idle: "Main Pump Band",
+      pump_running_suffix: "Chalu",
+      weather_forecast: "Mausam Forecast",
+      soil_temperature: "Mitti ka Taapman",
+      seven_day_forecast: "7-Din ka Mausam",
+      live_weather: "Live Mausam",
+      weather: "Mausam",
+      et0_loss: "ET0 Loss",
+      budget: "Paani Budget",
+      rain: "baarish",
+      low: "Kam",
+      demand_high: "Zyada paani demand",
+      demand_low: "Kam paani demand",
+      demand_mod: "Normal demand",
+      field_hydration: "Khet ki Nami",
+      avg_soil_moisture: "Avg. Soil Moisture",
+      moisture: "Nami",
+      target_avg: "Target Avg",
+      balanced: "Sahi",
+      consumption_trend: "Paani Trend",
+      monthly_water_usage: "Monthly Water Usage",
+      water_need: "Water Need",
+      usage_hr: "Use / hr",
+      rainfall: "Baarish",
+      budget_hr: "Budget / hr",
+      irrigation_guide: "Sinchai Guide",
+      irrigation_zone: "Irrigation Zone",
+      all_controls: "All Controls",
+      no_water_needed: "Paani Ki Jarurat Nahi",
+      watering_active: "Paani Chal Raha Hai",
+      water_needed_now: "Abhi Paani Dalo",
+      water_needed_soon: "Jald Paani Dalo",
+      need_water_q: "Paani Chahiye?",
+      when_q: "Kab Dalo?",
+      duration: "Kitna Time?",
+      yes: "Haan",
+      no: "Nahi",
+      now: "Abhi",
+      running: "Chalu",
+      stop_watering: "Paani Band Karo",
+      start_watering_2hr: "Paani Chalu (2 hr)",
+      open_controls: "Controls Kholo",
+      change_time: "Time Badlo",
+      automation: "Automation",
+      upcoming_schedules: "Aane Wale Schedules",
+      manage: "Manage",
+      daily: "Daily",
+      search_city_ph: "City ya gaon search karo...",
+      search: "Search",
+      use_gps: "Use GPS",
+      refresh: "Refresh",
+      updating: "Update ho raha...",
+      live: "Live",
+      sample_data: "Sample Data",
+      humidity: "Nami (Humidity)",
+      wind: "Hawa",
+      rain_chance: "Baarish Chance",
+      uv_index: "UV Index",
+      hourly_forecast: "Hourly Forecast",
+      hourly_sub: "Aane wale ghanton ka taapman aur baarish",
+      weather_alerts: "Mausam Alerts",
+      alerts_sub: "Baarish aur khet ke alerts",
+      clear_acknowledged: "Clear",
+      acknowledge: "Done",
+      done: "Done",
+      upload_photo_title: "Fasal / Mitti Photo Upload",
+      upload_photo_sub: "JPG, PNG, ya WebP · Auto-compressed fast upload",
+      tap_to_upload: "Photo khicho ya upload karo",
+      upload_hint: "Best result: din ki roshni mein patti ya mitti ki saaf photo",
+      crop_subject: "Fasal ka Naam (Optional)",
+      crop_subject_ph: "jaise: Tomato, Gehu",
+      response_lang: "Jawab ki Language",
+      change_photo: "Photo Badlo",
+      choose_photo: "Photo Chuno",
+      analyze_ai: "AI Se Check Karo",
+      analyzing: "Checking...",
+      ai_diag_title: "AI Report aur Ilaj",
+      ai_diag_sub: "Condition, karan aur aasan solution",
+      confidence: "Confidence",
+      healthy: "Healthy",
+      severity: "Severity",
+      symptoms_obs: "Dikhe hue Lakshan",
+      likely_cause: "Karan",
+      rec_solution: "Recommended Solution",
+      irr_advice: "Paani ki Salah",
+      prevention: "Bachav",
+      ai_disclaimer: "Note: AI sujhav sirf madad ke liye hain. Gambhir bimari ke liye local krishi expert se zaroor milein.",
+      upload_start: "Shuru karne ke liye photo upload karo",
+      upload_start_sub: "Fasal, patti, phal ya mitti ki saaf photo select karo.",
+      ai_temp_unavail: "AI service abhi available nahi hai. Thodi der mein try karo.",
+      recent_scans: "Pichle Scans",
+      recent_scans_sub: "Is phone/browser par saved",
+      clear_history: "History Clear",
+      no_scans_yet: "Abhi koi scan nahi",
+      no_scans_sub: "Check ki hui photos yahan dikhengi.",
+      profile_title: "Profile & Language",
+      profile_sub: "Changes apne aap save ho jate hain.",
+      app_language: "App Language (Bhasha)",
+      your_name: "Aapka Naam (header mein)",
+      farm_name: "Khet ka Naam",
+      location_sector: "Location / Gaon",
+      temp_unit: "Temp Unit",
+      vol_unit: "Water Unit",
+      area_unit: "Area Unit",
+      daily_budget: "Daily Water Budget (L)",
+      auto_mode_title: "Auto-Mode (Rain Skip)",
+      auto_mode_sub: "Baarish alert mein outdoor sinchai auto pause karo.",
+      sign_out: "Sign Out",
+      reset_demo_data: "Reset Demo Data",
+      save_profile: "Save Profile",
+      help_quick_links: "Help & Shortcuts",
+      help_quick_sub: "App samajhne ke liye guide kholo ya section par jao:",
+      open_help_guide: "Help Guide Kholo",
+      open_crops: "Fasal & Khet",
+      open_weather: "Mausam",
+      open_ai_scan: "AI Scan"
+    }
+  };
+
+  function getLang() {
+    return ["en", "hi", "hinglish"].includes(state.settings.lang) ? state.settings.lang : "en";
+  }
+
+  function t(key) {
+    const lang = getLang();
+    return I18N[lang]?.[key] ?? I18N.en[key] ?? key;
+  }
+
+  function displayUserName() {
+    const name = (state.settings.userName || "Farmer").trim();
+    if (name.toLowerCase() === "farmer" && getLang() === "hi") return t("default_farmer");
+    return name;
+  }
+
+  function applyStaticTranslations() {
+    const lang = getLang();
+    document.documentElement.lang = lang === "hi" ? "hi" : "en";
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const k = el.dataset.i18n;
+      if (k) el.textContent = t(k);
+    });
+    const langLbl = document.getElementById("langBtnLabel");
+    const authLangLbl = document.getElementById("authLangLabel");
+    const btnText = t("lang_btn");
+    if (langLbl) langLbl.textContent = btnText;
+    if (authLangLbl) authLangLbl.textContent = lang === "hi" ? "हिं" : lang === "hinglish" ? "HI-EN" : "EN";
+    const submitBtn = document.getElementById("authSubmitBtn");
+    if (submitBtn) submitBtn.textContent = authMode === "signup" ? t("auth_submit_up") : t("auth_submit_in");
+  }
+
+  function setAppLanguage(newLang) {
+    if (!["en", "hi", "hinglish"].includes(newLang)) return;
+    state.settings.lang = newLang;
+    // Also sync Help guide language & AI Scan default response language
+    helpLang = newLang === "en" ? "en" : "hi";
+    aiLanguage = newLang === "hi" ? "Hindi" : newLang === "hinglish" ? "Hinglish" : "English";
+    saveState();
+    applyStaticTranslations();
+    render();
+    showToast(newLang === "hi" ? "भाषा: हिन्दी" : newLang === "hinglish" ? "Language: Hinglish" : "Language: English");
+  }
+
+  function cycleAppLanguage() {
+    const order = ["en", "hi", "hinglish"];
+    const next = order[(order.indexOf(getLang()) + 1) % order.length];
+    setAppLanguage(next);
   }
 
   /* ------------------------------------------------------------------
@@ -771,62 +1350,63 @@
      ------------------------------------------------------------------ */
   const VIEW_META = {
     overview: {
-      title: () => state.settings.userName || "Farmer",
+      title: () => displayUserName(),
       subtitle: () => "",
-      actionLabel: "New Schedule"
+      actionLabel: () => t("new_schedule")
     },
     "ai-scan": {
-      title: () => "AI Crop Scan",
-      subtitle: () => "Upload crop, leaf, or soil photo for condition & solution",
-      actionLabel: "Clear Scan"
+      title: () => t("title_ai_scan"),
+      subtitle: () => t("sub_ai_scan"),
+      actionLabel: () => t("clear_scan")
     },
     irrigation: {
-      title: () => "Irrigation Control",
-      subtitle: () => "Manage valves, moisture thresholds & watering timers",
-      actionLabel: "Add Zone"
+      title: () => t("title_irrigation"),
+      subtitle: () => t("sub_irrigation"),
+      actionLabel: () => t("add_zone")
     },
     schedules: {
-      title: () => "Watering Schedules",
-      subtitle: () => "Automated irrigation programs by day and zone",
-      actionLabel: "New Schedule"
+      title: () => t("title_schedules"),
+      subtitle: () => t("sub_schedules"),
+      actionLabel: () => t("new_schedule")
     },
     crops: {
-      title: () => "Crops & Fields",
-      subtitle: () => "Track planting dates, growth stages & moisture bands",
-      actionLabel: "Add Crop"
+      title: () => t("title_crops"),
+      subtitle: () => t("sub_crops"),
+      actionLabel: () => t("add_crop")
     },
     weather: {
-      title: () => "Weather",
-      subtitle: () => `${state.settings.location} · Live forecast`,
-      actionLabel: "Clear Alerts"
+      title: () => t("title_weather"),
+      subtitle: () => `${state.settings.location} · ${t("sub_weather_live")}`,
+      actionLabel: () => t("clear_alerts")
     },
     help: {
-      title: () => "Help & Guide",
-      subtitle: () => "How to use AGRINEX in simple words",
-      actionLabel: "AI Scan"
+      title: () => t("title_help"),
+      subtitle: () => t("sub_help"),
+      actionLabel: () => t("open_ai_scan")
     },
     settings: {
-      title: () => "Profile",
-      subtitle: () => "Account, farm details, units & preferences",
-      actionLabel: "Reset Demo"
+      title: () => t("title_profile"),
+      subtitle: () => t("sub_profile"),
+      actionLabel: () => t("reset_demo")
     }
   };
 
   function updateChrome() {
+    applyStaticTranslations();
     const meta = VIEW_META[currentView];
     document.getElementById("pageTitle").textContent = meta.title();
     const subText = meta.subtitle();
     const subEl = document.getElementById("pageSubtitle");
     subEl.textContent = subText;
     subEl.hidden = !subText;
-    document.getElementById("quickActionLabel").textContent = meta.actionLabel;
+    document.getElementById("quickActionLabel").textContent = meta.actionLabel();
     document.getElementById("sidebarFarmName").textContent = state.settings.farmName;
     const isDark = state.settings.theme === "dark";
     document.documentElement.dataset.theme = isDark ? "dark" : "light";
     const themeLabel = document.getElementById("themeBtnLabel");
     const themeIcon = document.getElementById("themeIcon");
     const themeBtn = document.getElementById("themeToggleBtn");
-    if (themeLabel) themeLabel.textContent = isDark ? "Day" : "Dark";
+    if (themeLabel) themeLabel.textContent = isDark ? t("day") : t("dark");
     if (themeBtn) themeBtn.setAttribute("aria-label", isDark ? "Switch to Day mode" : "Switch to Dark mode");
     if (themeIcon) {
       themeIcon.innerHTML = isDark
@@ -863,12 +1443,12 @@
     if (activeValves > 0) {
       const flow = state.zones.filter((z) => z.running).reduce((s, z) => s + z.flowRateLpm, 0);
       dot.classList.add("running");
-      pTitle.textContent = `${activeValves} Zone${activeValves > 1 ? "s" : ""} Running`;
+      pTitle.textContent = `${activeValves} Zone${activeValves > 1 ? "s" : ""} ${t("pump_running_suffix")}`;
       pSub.textContent = `${fmtFlow(flow)} total flow`;
     } else {
       dot.classList.remove("running");
-      pTitle.textContent = "Main Pump Idle";
-      pSub.textContent = `${state.zones.length} zones connected · Demo`;
+      pTitle.textContent = t("pump_idle");
+      pSub.textContent = `${state.zones.length} zones connected`;
     }
   }
 
@@ -1077,7 +1657,7 @@
     const heroTempC = liveWeather.isLive ? liveWeather.currentTempC : todayWx.highC;
     const heroRain = liveWeather.isLive ? liveWeather.rainChance : todayWx.rainChance;
     const et0Value = liveWeather.isLive ? String(liveWeather.et0Mm) : "4.6";
-    const et0Note = liveWeather.et0Mm >= 5.5 ? "High crop demand" : liveWeather.et0Mm <= 3 ? "Low crop demand" : "Moderate crop demand";
+    const et0Note = liveWeather.et0Mm >= 5.5 ? t("demand_high") : liveWeather.et0Mm <= 3 ? t("demand_low") : t("demand_mod");
 
     const avgRingCls = runningZones.length
       ? "wet"
@@ -1086,7 +1666,7 @@
         : avgMoisture < avgTarget - 4
           ? "low"
           : "good";
-    const avgStatusLabel = lowZones.length ? `${lowZones.length} Low` : "Balanced";
+    const avgStatusLabel = lowZones.length ? `${lowZones.length} ${t("low")}` : t("balanced");
     const avgBadgeCls = lowZones.length ? "badge-warn" : "badge-ok";
 
     return `
@@ -1096,31 +1676,31 @@
           <div class="advisory-main">
             <span class="advisory-kicker">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-              Weather Forecast
+              ${t("weather_forecast")}
             </span>
             <div class="advisory-actions">
               <button class="btn btn-light btn-sm" data-action="open-soil-temp-modal" type="button">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
-                Soil Temperature
+                ${t("soil_temperature")}
               </button>
-              <button class="btn btn-ghost-light btn-sm" data-view="weather" type="button">7-Day Forecast</button>
+              <button class="btn btn-ghost-light btn-sm" data-view="weather" type="button">${t("seven_day_forecast")}</button>
             </div>
           </div>
 
           <div class="hero-telemetry" aria-label="At-a-glance weather, ET0, and water budget">
-            <div class="hero-stat hero-stat-clickable" data-view="weather" role="button" tabindex="0" title="Open Weather & Alerts">
+            <div class="hero-stat hero-stat-clickable" data-view="weather" role="button" tabindex="0" title="${t("open_weather")}">
               <span class="hero-stat-label">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
-                ${liveWeather.isLive ? "Live Weather" : "Weather"}
+                ${liveWeather.isLive ? t("live_weather") : t("weather")}
               </span>
               <strong class="hero-stat-value mono">${fmtTemp(heroTempC)}</strong>
-              <span class="hero-stat-sub">Low ${fmtTemp(todayWx.lowC)} · ${heroRain}% rain</span>
+              <span class="hero-stat-sub">${t("low")} ${fmtTemp(todayWx.lowC)} · ${heroRain}% ${t("rain")}</span>
             </div>
 
             <div class="hero-stat">
               <span class="hero-stat-label">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
-                ET0 Loss
+                ${t("et0_loss")}
               </span>
               <strong class="hero-stat-value mono">${et0Value} <span style="font-size:0.72rem;font-weight:600;opacity:0.85;">mm/d</span></strong>
               <span class="hero-stat-sub">${et0Note}</span>
@@ -1129,7 +1709,7 @@
             <div class="hero-stat">
               <span class="hero-stat-label">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-                Budget
+                ${t("budget")}
               </span>
               <strong class="hero-stat-value mono">${budgetPct}%</strong>
               <div class="hero-budget-track">
@@ -1144,17 +1724,17 @@
         <article class="bento-tile card-theme-soil bento-span-4">
           <div class="bento-tile-header">
             <div>
-              <span class="bento-eyebrow">Field Hydration</span>
-              <h2 class="card-title">Avg. Soil Moisture</h2>
+              <span class="bento-eyebrow">${t("field_hydration")}</span>
+              <h2 class="card-title">${t("avg_soil_moisture")}</h2>
             </div>
             <span class="badge ${avgBadgeCls}">${avgStatusLabel}</span>
           </div>
 
           <div class="moisture-hero-body">
-            ${buildMoistureRingSvg(avgMoisture, avgRingCls, 134, 12, "Moisture")}
+            ${buildMoistureRingSvg(avgMoisture, avgRingCls, 134, 12, t("moisture"))}
             <div class="moisture-hero-meta">
               <div class="meta-pill meta-pill-wide">
-                <div class="meta-pill-label">Target Avg</div>
+                <div class="meta-pill-label">${t("target_avg")}</div>
                 <div class="meta-pill-value mono">${avgTarget}%</div>
               </div>
             </div>
@@ -1165,21 +1745,21 @@
         <article class="bento-tile card-theme-water bento-span-8">
           <div class="bento-tile-header">
             <div style="min-width:0;">
-              <span class="bento-eyebrow">Consumption Trend</span>
-              <h2 class="card-title">Monthly Water Usage</h2>
+              <span class="bento-eyebrow">${t("consumption_trend")}</span>
+              <h2 class="card-title">${t("monthly_water_usage")}</h2>
             </div>
             <div class="chart-header-stats">
               <div class="inline-kpi">
-                <span>Water Need</span>
+                <span>${t("water_need")}</span>
                 <strong class="mono">2 hr</strong>
               </div>
             </div>
           </div>
           ${buildWaterChartSvg()}
           <div class="chart-legend" style="margin-top:10px;">
-            <span><i class="legend-dot" style="background:linear-gradient(90deg,#0284c7,#10b981);border-radius:999px;width:14px;height:4px;"></i>Usage / hr</span>
-            <span><i class="legend-dot" style="background:#0891b2;opacity:0.45;"></i>Rainfall</span>
-            <span><i class="legend-dot" style="background:#d97706;height:3px;width:12px;"></i>Budget / hr</span>
+            <span><i class="legend-dot" style="background:linear-gradient(90deg,#0284c7,#10b981);border-radius:999px;width:14px;height:4px;"></i>${t("usage_hr")}</span>
+            <span><i class="legend-dot" style="background:#0891b2;opacity:0.45;"></i>${t("rainfall")}</span>
+            <span><i class="legend-dot" style="background:#d97706;height:3px;width:12px;"></i>${t("budget_hr")}</span>
           </div>
         </article>
 
@@ -1187,10 +1767,10 @@
         <article class="bento-tile card-theme-irrigation bento-span-8">
           <div class="bento-tile-header">
             <div>
-              <span class="bento-eyebrow">Irrigation Guide</span>
-              <h2 class="card-title">Irrigation Zone</h2>
+              <span class="bento-eyebrow">${t("irrigation_guide")}</span>
+              <h2 class="card-title">${t("irrigation_zone")}</h2>
             </div>
-            <button class="btn btn-secondary btn-sm" data-view="irrigation" type="button">All Controls</button>
+            <button class="btn btn-secondary btn-sm" data-view="irrigation" type="button">${t("all_controls")}</button>
           </div>
           ${(() => {
             const isRunning = runningZones.length > 0;
@@ -1198,36 +1778,36 @@
             const needsWater = lowZones.length > 0;
 
             let ringCls = "good";
-            let ringSub = "No Need";
-            let headline = "No Water Needed";
+            let ringSub = t("no");
+            let headline = t("no_water_needed");
             let headlineCls = "ok";
-            let answerText = "No";
-            let whenText = nextSchedule ? `Today · ${nextSchedule.time}` : "Tomorrow · 06:00";
+            let answerText = t("no");
+            let whenText = nextSchedule ? `${nextSchedule.time}` : "06:00";
             let durationText = "0 hr";
 
             if (isRunning) {
               ringCls = "wet";
-              ringSub = "Live";
-              headline = "Watering Active";
+              ringSub = t("live");
+              headline = t("watering_active");
               headlineCls = "water";
-              answerText = "Running";
-              whenText = "Now";
+              answerText = t("running");
+              whenText = t("now");
               durationText = "2 hr";
             } else if (criticalZone) {
               ringCls = "critical";
-              ringSub = "Need";
-              headline = "Water Needed Now";
+              ringSub = t("yes");
+              headline = t("water_needed_now");
               headlineCls = "danger";
-              answerText = "Yes";
-              whenText = "Now";
+              answerText = t("yes");
+              whenText = t("now");
               durationText = "2 hr";
             } else if (needsWater) {
               ringCls = "low";
-              ringSub = "Soon";
-              headline = "Water Needed Soon";
+              ringSub = t("yes");
+              headline = t("water_needed_soon");
               headlineCls = "warn";
-              answerText = "Yes";
-              whenText = nextSchedule ? `Today · ${nextSchedule.time}` : "Today · 17:30";
+              answerText = t("yes");
+              whenText = nextSchedule ? `${nextSchedule.time}` : "17:30";
               durationText = "2 hr";
             }
 
@@ -1244,26 +1824,26 @@
 
                   <div class="decision-metrics">
                     <div class="meta-pill">
-                      <div class="meta-pill-label">Need Water?</div>
+                      <div class="meta-pill-label">${t("need_water_q")}</div>
                       <div class="meta-pill-value">${answerText}</div>
                     </div>
                     <div class="meta-pill">
-                      <div class="meta-pill-label">When?</div>
+                      <div class="meta-pill-label">${t("when_q")}</div>
                       <div class="meta-pill-value mono">${escapeHtml(whenText)}</div>
                     </div>
                     <div class="meta-pill">
-                      <div class="meta-pill-label">Duration</div>
+                      <div class="meta-pill-label">${t("duration")}</div>
                       <div class="meta-pill-value mono">${durationText}</div>
                     </div>
                   </div>
 
                   <div class="decision-actions">
                     ${isRunning
-                      ? `<button class="btn btn-danger-soft btn-sm" data-action="stop-all" type="button">Stop Watering</button>`
+                      ? `<button class="btn btn-danger-soft btn-sm" data-action="stop-all" type="button">${t("stop_watering")}</button>`
                       : needsWater
-                        ? `<button class="btn btn-water btn-sm" data-action="irrigate-low" type="button">Start Watering (2 hr)</button>`
-                        : `<button class="btn btn-secondary btn-sm" data-view="irrigation" type="button">Open Controls</button>`}
-                    <button class="btn btn-secondary btn-sm" data-view="schedules" type="button">Change Time</button>
+                        ? `<button class="btn btn-water btn-sm" data-action="irrigate-low" type="button">${t("start_watering_2hr")}</button>`
+                        : `<button class="btn btn-secondary btn-sm" data-view="irrigation" type="button">${t("open_controls")}</button>`}
+                    <button class="btn btn-secondary btn-sm" data-view="schedules" type="button">${t("change_time")}</button>
                   </div>
                 </div>
               </div>`;
@@ -1274,10 +1854,10 @@
         <article class="bento-tile card-theme-schedule bento-span-4">
           <div class="bento-tile-header">
             <div>
-              <span class="bento-eyebrow">Automation</span>
-              <h2 class="card-title">Upcoming Schedules</h2>
+              <span class="bento-eyebrow">${t("automation")}</span>
+              <h2 class="card-title">${t("upcoming_schedules")}</h2>
             </div>
-            <button class="btn btn-secondary btn-sm" data-view="schedules" type="button">Manage</button>
+            <button class="btn btn-secondary btn-sm" data-view="schedules" type="button">${t("manage")}</button>
           </div>
           <div class="row-list">
             ${state.schedules.length ? state.schedules.slice(0, 3).map((s) => {
@@ -1286,7 +1866,7 @@
                 <div class="list-row">
                   <div class="list-row-main">
                     <div class="list-row-title">${escapeHtml(z ? z.name : "Removed Zone")}</div>
-                    <div class="list-row-sub mono">${s.time} · ${s.durationMin}m · ${s.days.length === 7 ? "Daily" : s.days.join(", ")}</div>
+                    <div class="list-row-sub mono">${s.time} · ${s.durationMin}m · ${s.days.length === 7 ? t("daily") : s.days.join(", ")}</div>
                   </div>
                   <label class="switch" title="Toggle schedule">
                     <input type="checkbox" data-toggle-schedule="${s.id}" ${s.enabled ? "checked" : ""} />
@@ -1336,8 +1916,8 @@
         <article class="card" style="display:flex;flex-direction:column;gap:14px;">
           <div class="card-header" style="margin-bottom:0;">
             <div>
-              <h2 class="card-title">Upload Crop / Soil Photo</h2>
-              <p class="card-caption">JPG, PNG, or WebP · Auto-compressed for fast upload</p>
+              <h2 class="card-title">${t("upload_photo_title")}</h2>
+              <p class="card-caption">${t("upload_photo_sub")}</p>
             </div>
             <span class="ai-status-pill ${aiStatus.state}">
               <span class="ai-status-dot"></span>
@@ -1350,25 +1930,25 @@
           <div class="ai-dropzone ${aiSelectedImage ? "has-image" : ""}" id="aiDropzone" role="button" tabindex="0" aria-label="Upload crop image">
             ${aiSelectedImage
               ? `<img class="ai-preview-img" src="${aiSelectedImage.dataUrl}" alt="Uploaded crop preview" />
-                 ${aiAnalyzing ? `<div class="ai-scan-laser"></div><div class="ai-scan-overlay"><span>Analyzing with Gemini AI...</span></div>` : ""}`
+                 ${aiAnalyzing ? `<div class="ai-scan-laser"></div><div class="ai-scan-overlay"><span>${t("analyzing")}</span></div>` : ""}`
               : `<div class="ai-dropzone-icon">
                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
                  </div>
-                 <strong style="font-size:0.96rem;">Tap to take photo or upload</strong>
-                 <span style="font-size:0.8rem;color:var(--text-muted);">Best results: close-up leaf, stem, fruit, or soil in daylight</span>`}
+                 <strong style="font-size:0.96rem;">${t("tap_to_upload")}</strong>
+                 <span style="font-size:0.8rem;color:var(--text-muted);">${t("upload_hint")}</span>`}
           </div>
 
           <div class="form-grid">
             <div class="form-field">
-              <label for="aiCropHint">Crop / Subject (Optional)</label>
-              <input id="aiCropHint" type="text" placeholder="e.g. Tomato leaf, Wheat" value="${escapeHtml(aiCropHint)}" />
+              <label for="aiCropHint">${t("crop_subject")}</label>
+              <input id="aiCropHint" type="text" placeholder="${t("crop_subject_ph")}" value="${escapeHtml(aiCropHint)}" />
             </div>
             <div class="form-field">
-              <label for="aiLanguage">Response Language</label>
+              <label for="aiLanguage">${t("response_lang")}</label>
               <select id="aiLanguage">
                 <option value="English" ${aiLanguage === "English" ? "selected" : ""}>English</option>
                 <option value="Hinglish" ${aiLanguage === "Hinglish" ? "selected" : ""}>Hinglish</option>
-                <option value="Hindi" ${aiLanguage === "Hindi" ? "selected" : ""}>Hindi</option>
+                <option value="Hindi" ${aiLanguage === "Hindi" ? "selected" : ""}>हिन्दी (Hindi)</option>
               </select>
             </div>
           </div>
@@ -1377,10 +1957,10 @@
 
           <div class="action-bar">
             <button class="btn btn-secondary btn-sm" id="aiChooseBtn" type="button" ${aiAnalyzing ? "disabled" : ""}>
-              ${aiSelectedImage ? "Change Photo" : "Choose Photo"}
+              ${aiSelectedImage ? t("change_photo") : t("choose_photo")}
             </button>
             <button class="btn btn-primary" id="aiAnalyzeBtn" type="button" ${!aiSelectedImage?.base64 || aiAnalyzing ? "disabled" : ""}>
-              ${aiAnalyzing ? "Analyzing..." : "Analyze with AI"}
+              ${aiAnalyzing ? t("analyzing") : t("analyze_ai")}
             </button>
           </div>
         </article>
@@ -1388,8 +1968,8 @@
         <article class="card" style="display:flex;flex-direction:column;gap:14px;">
           <div class="card-header" style="margin-bottom:0;">
             <div>
-              <h2 class="card-title">AI Diagnosis & Solution</h2>
-              <p class="card-caption">Powered by <code class="mono">${escapeHtml(aiStatus.model)}</code> via secure backend</p>
+              <h2 class="card-title">${t("ai_diag_title")}</h2>
+              <p class="card-caption">${t("ai_diag_sub")}</p>
             </div>
           </div>
 
@@ -1398,9 +1978,9 @@
               <div class="ai-result-head">
                 <div>
                   <h3 class="ai-condition-title">${escapeHtml(aiResult.condition)}</h3>
-                  <div class="list-row-sub">Confidence: <strong class="mono">${aiResult.confidence}%</strong></div>
+                  <div class="list-row-sub">${t("confidence")}: <strong class="mono">${aiResult.confidence}%</strong></div>
                 </div>
-                <span class="badge ${sevBadge(aiResult.severity)}">${aiResult.severity === "None" ? "Healthy" : `${aiResult.severity} Severity`}</span>
+                <span class="badge ${sevBadge(aiResult.severity)}">${aiResult.severity === "None" ? t("healthy") : `${aiResult.severity} ${t("severity")}`}</span>
               </div>
 
               <div class="ai-confidence-track">
@@ -1408,19 +1988,19 @@
               </div>
 
               <div>
-                <div class="bento-eyebrow" style="margin-bottom:4px;">Symptoms Observed</div>
+                <div class="bento-eyebrow" style="margin-bottom:4px;">${t("symptoms_obs")}</div>
                 <div style="font-size:0.88rem;color:var(--text-secondary);">${escapeHtml(aiResult.symptoms)}</div>
               </div>
 
               ${aiResult.cause ? `
                 <div>
-                  <div class="bento-eyebrow" style="margin-bottom:4px;">Likely Cause</div>
+                  <div class="bento-eyebrow" style="margin-bottom:4px;">${t("likely_cause")}</div>
                   <div style="font-size:0.88rem;color:var(--text-secondary);">${escapeHtml(aiResult.cause)}</div>
                 </div>` : ""}
 
               ${aiResult.solution?.length ? `
                 <div>
-                  <div class="bento-eyebrow" style="margin-bottom:6px;">Recommended Solution</div>
+                  <div class="bento-eyebrow" style="margin-bottom:6px;">${t("rec_solution")}</div>
                   <ol class="ai-solution-list">
                     ${aiResult.solution.map((step) => `<li>${escapeHtml(step)}</li>`).join("")}
                   </ol>
@@ -1428,26 +2008,24 @@
 
               ${aiResult.irrigationAdvice ? `
                 <div class="ai-callout">
-                  <strong>Irrigation Advice</strong>
+                  <strong>${t("irr_advice")}</strong>
                   ${escapeHtml(aiResult.irrigationAdvice)}
                 </div>` : ""}
 
               ${aiResult.prevention ? `
                 <div class="ai-callout prevent">
-                  <strong>Prevention</strong>
+                  <strong>${t("prevention")}</strong>
                   ${escapeHtml(aiResult.prevention)}
                 </div>` : ""}
 
               <div class="ai-disclaimer">
-                Note: AI suggestions are guidance only. Confirm severe crop diseases or chemical treatments with a local agronomist.
+                ${t("ai_disclaimer")}
               </div>
             </div>
           ` : `
             <div class="empty-state" style="flex:1;display:flex;flex-direction:column;justify-content:center;">
-              <strong>Upload a photo to get started</strong>
-              <span>${aiStatus.state === "ready"
-                ? "Select a clear crop, leaf, fruit, or soil photo for instant condition & solution suggestions."
-                : "AI crop analysis is temporarily unavailable. Please try again shortly."}</span>
+              <strong>${t("upload_start")}</strong>
+              <span>${aiStatus.state === "ready" ? t("upload_start_sub") : t("ai_temp_unavail")}</span>
             </div>
           `}
         </article>
@@ -1456,10 +2034,10 @@
       <section class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Recent Scans</h2>
-            <p class="card-caption">Saved locally on this device</p>
+            <h2 class="card-title">${t("recent_scans")}</h2>
+            <p class="card-caption">${t("recent_scans_sub")}</p>
           </div>
-          ${aiHistory.length ? `<button class="btn btn-secondary btn-sm" data-action="clear-ai-history" type="button">Clear History</button>` : ""}
+          ${aiHistory.length ? `<button class="btn btn-secondary btn-sm" data-action="clear-ai-history" type="button">${t("clear_history")}</button>` : ""}
         </div>
         ${aiHistory.length ? `
           <div class="ai-history-list">
@@ -1470,11 +2048,11 @@
                   <div class="list-row-title" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(h.result.condition)}</div>
                   <div class="list-row-sub">${escapeHtml(h.at)}${h.cropHint ? ` · ${escapeHtml(h.cropHint)}` : ""}</div>
                 </div>
-                <span class="badge ${sevBadge(h.result.severity)}">${h.result.severity === "None" ? "OK" : h.result.severity}</span>
+                <span class="badge ${sevBadge(h.result.severity)}">${h.result.severity === "None" ? t("healthy") : h.result.severity}</span>
               </button>
             `).join("")}
           </div>
-        ` : `<div class="empty-state" style="padding:20px 10px;"><strong>No scans yet</strong>Completed photo analyses will appear here.</div>`}
+        ` : `<div class="empty-state" style="padding:20px 10px;"><strong>${t("no_scans_yet")}</strong>${t("no_scans_sub")}</div>`}
       </section>
     `;
   }
@@ -1686,16 +2264,16 @@
       <!-- Live Location Search & GPS Bar -->
       <section class="weather-toolbar card">
         <form id="weatherSearchForm" class="weather-search-form">
-          <input id="weatherCityInput" type="text" placeholder="Search city or village..." autocomplete="off" />
-          <button class="btn btn-primary btn-sm" type="submit" ${liveWeather.loading ? "disabled" : ""}>Search</button>
+          <input id="weatherCityInput" type="text" placeholder="${t("search_city_ph")}" autocomplete="off" />
+          <button class="btn btn-primary btn-sm" type="submit" ${liveWeather.loading ? "disabled" : ""}>${t("search")}</button>
         </form>
         <div class="weather-toolbar-actions">
           <button class="btn btn-secondary btn-sm" data-action="weather-gps" type="button" ${liveWeather.loading ? "disabled" : ""}>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>
-            Use GPS
+            ${t("use_gps")}
           </button>
           <button class="btn btn-secondary btn-sm" data-action="weather-refresh" type="button" ${liveWeather.loading ? "disabled" : ""}>
-            ${liveWeather.loading ? "Updating..." : "Refresh"}
+            ${liveWeather.loading ? t("updating") : t("refresh")}
           </button>
         </div>
       </section>
@@ -1713,29 +2291,29 @@
             </div>
           </div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="weather-hero-pill">${liveWeather.isLive ? `Live · ${liveWeather.updatedAt}` : "Sample Data"}</span>
+            <span class="weather-hero-pill">${liveWeather.isLive ? `${t("live")} · ${liveWeather.updatedAt}` : t("sample_data")}</span>
             <span class="weather-hero-pill">H ${fmtTemp(today.highC)} · L ${fmtTemp(today.lowC)}</span>
           </div>
         </div>
 
         <div class="weather-stat-grid">
           <div class="hero-stat">
-            <span class="hero-stat-label">Humidity</span>
+            <span class="hero-stat-label">${t("humidity")}</span>
             <strong class="hero-stat-value mono">${liveWeather.humidity}%</strong>
             <span class="hero-stat-sub">${humText}</span>
           </div>
           <div class="hero-stat">
-            <span class="hero-stat-label">Wind</span>
+            <span class="hero-stat-label">${t("wind")}</span>
             <strong class="hero-stat-value mono">${liveWeather.windKmh} <span style="font-size:0.72rem;font-weight:600;opacity:0.85;">km/h</span></strong>
             <span class="hero-stat-sub">${windText}</span>
           </div>
           <div class="hero-stat">
-            <span class="hero-stat-label">Rain Chance</span>
+            <span class="hero-stat-label">${t("rain_chance")}</span>
             <strong class="hero-stat-value mono">${rainNow}%</strong>
             <span class="hero-stat-sub">ET0 ${liveWeather.et0Mm} mm/d</span>
           </div>
           <div class="hero-stat">
-            <span class="hero-stat-label">UV Index</span>
+            <span class="hero-stat-label">${t("uv_index")}</span>
             <strong class="hero-stat-value mono">${liveWeather.uvIndex}</strong>
             <span class="hero-stat-sub">${uvText}</span>
           </div>
@@ -1746,8 +2324,8 @@
       <section class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Hourly Forecast</h2>
-            <p class="card-caption">Temperature & rain probability for upcoming hours</p>
+            <h2 class="card-title">${t("hourly_forecast")}</h2>
+            <p class="card-caption">${t("hourly_sub")}</p>
           </div>
         </div>
         <div class="hourly-strip">
@@ -1766,8 +2344,8 @@
       <section class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">7-Day Forecast</h2>
-            <p class="card-caption">${escapeHtml(state.settings.location)} · ${liveWeather.isLive ? "Live via Open-Meteo" : "Sample weather data"}</p>
+            <h2 class="card-title">${t("seven_day_forecast")}</h2>
+            <p class="card-caption">${escapeHtml(state.settings.location)} · ${liveWeather.isLive ? t("live") : t("sample_data")}</p>
           </div>
           <span class="badge badge-water">ET0 ${liveWeather.et0Mm} mm/day</span>
         </div>
@@ -1777,7 +2355,7 @@
               <div class="forecast-name">${d.day}</div>
               ${weatherSvg(d.icon)}
               <div class="forecast-temps mono">${fmtTemp(d.highC)} <span style="color:var(--text-muted);font-weight:500;">/ ${fmtTemp(d.lowC)}</span></div>
-              <div class="forecast-rain">${d.rainChance}% rain</div>
+              <div class="forecast-rain">${d.rainChance}% ${t("rain")}</div>
             </div>
           `).join("")}
         </div>
@@ -1787,10 +2365,10 @@
       <section class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Weather Alerts</h2>
-            <p class="card-caption">Rain advisories and field threshold warnings</p>
+            <h2 class="card-title">${t("weather_alerts")}</h2>
+            <p class="card-caption">${t("alerts_sub")}</p>
           </div>
-          <button class="btn btn-secondary btn-sm" data-action="clear-alerts" type="button">Clear Acknowledged</button>
+          <button class="btn btn-secondary btn-sm" data-action="clear-alerts" type="button">${t("clear_acknowledged")}</button>
         </div>
         ${state.alerts.length ? state.alerts.map((a) => `
           <div class="alert-item ${a.severity} ${a.acknowledged ? "acknowledged" : ""}">
@@ -1812,54 +2390,62 @@
     const s = state.settings;
     return `
       <section class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Profile & Preferences</h2>
-            <p class="card-caption">Changes save automatically and update all readouts immediately.</p>
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">${t("profile_title")}</h2>
+              <p class="card-caption">${t("profile_sub")}</p>
+            </div>
           </div>
-        </div>
         <form id="settingsForm" class="form-grid">
           <div class="form-field full">
-            <label for="setUserName">Your Name (shown in header)</label>
-            <input id="setUserName" name="userName" type="text" value="${escapeHtml(s.userName || "")}" placeholder="Enter your name" required />
+            <label for="setAppLang">${t("app_language")}</label>
+            <select id="setAppLang" name="lang">
+              <option value="en" ${getLang() === "en" ? "selected" : ""}>English</option>
+              <option value="hi" ${getLang() === "hi" ? "selected" : ""}>हिन्दी (Hindi)</option>
+              <option value="hinglish" ${getLang() === "hinglish" ? "selected" : ""}>Hinglish</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="setUserName">${t("your_name")}</label>
+            <input id="setUserName" name="userName" type="text" value="${escapeHtml(s.userName || "Farmer")}" required />
           </div>
           <div class="form-field">
-            <label for="setFarmName">Farm Name</label>
+            <label for="setFarmName">${t("farm_name")}</label>
             <input id="setFarmName" name="farmName" type="text" value="${escapeHtml(s.farmName)}" required />
           </div>
           <div class="form-field">
-            <label for="setLocation">Location / Sector</label>
+            <label for="setLocation">${t("location_sector")}</label>
             <input id="setLocation" name="location" type="text" value="${escapeHtml(s.location)}" required />
           </div>
           <div class="form-field">
-            <label for="setTempUnit">Temperature Unit</label>
+            <label for="setTempUnit">${t("temp_unit")}</label>
             <select id="setTempUnit" name="tempUnit">
               <option value="C" ${s.tempUnit === "C" ? "selected" : ""}>Celsius (°C)</option>
               <option value="F" ${s.tempUnit === "F" ? "selected" : ""}>Fahrenheit (°F)</option>
             </select>
           </div>
           <div class="form-field">
-            <label for="setVolumeUnit">Water Volume Unit</label>
+            <label for="setVolumeUnit">${t("vol_unit")}</label>
             <select id="setVolumeUnit" name="volumeUnit">
               <option value="L" ${s.volumeUnit === "L" ? "selected" : ""}>Liters (L / L/min)</option>
               <option value="gal" ${s.volumeUnit === "gal" ? "selected" : ""}>US Gallons (gal / gpm)</option>
             </select>
           </div>
           <div class="form-field">
-            <label for="setAreaUnit">Field Area Unit</label>
+            <label for="setAreaUnit">${t("area_unit")}</label>
             <select id="setAreaUnit" name="areaUnit">
               <option value="ha" ${s.areaUnit === "ha" ? "selected" : ""}>Hectares (ha)</option>
               <option value="ac" ${s.areaUnit === "ac" ? "selected" : ""}>Acres (ac)</option>
             </select>
           </div>
           <div class="form-field">
-            <label for="setBudget">Daily Water Budget (Liters)</label>
+            <label for="setBudget">${t("daily_budget")}</label>
             <input id="setBudget" name="dailyBudgetL" type="number" min="500" step="100" value="${s.dailyBudgetL}" required />
           </div>
           <div class="form-field full" style="flex-direction:row;align-items:center;justify-content:space-between;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px 14px;">
             <div>
-              <div style="font-size:0.86rem;font-weight:700;">Auto-Mode (Rain Skip)</div>
-              <div style="font-size:0.78rem;color:var(--text-muted);">Pause outdoor irrigation schedules automatically during rain advisories.</div>
+              <div style="font-size:0.86rem;font-weight:700;">${t("auto_mode_title")}</div>
+              <div style="font-size:0.78rem;color:var(--text-muted);">${t("auto_mode_sub")}</div>
             </div>
             <label class="switch" aria-label="Toggle Auto-Mode">
               <input id="setAutoMode" name="autoMode" type="checkbox" ${s.autoMode ? "checked" : ""} />
@@ -1867,21 +2453,21 @@
             </label>
           </div>
           <div class="form-field full" style="display:flex;flex-direction:row;justify-content:flex-end;gap:10px;padding-top:6px;flex-wrap:wrap;">
-            <button class="btn btn-secondary" data-action="sign-out" type="button" style="margin-right:auto;">Sign Out</button>
-            <button class="btn btn-danger-soft" data-action="reset-demo" type="button">Reset Demo Data</button>
-            <button class="btn btn-primary" type="submit">Save Profile</button>
+            <button class="btn btn-secondary" data-action="sign-out" type="button" style="margin-right:auto;">${t("sign_out")}</button>
+            <button class="btn btn-danger-soft" data-action="reset-demo" type="button">${t("reset_demo_data")}</button>
+            <button class="btn btn-primary" type="submit">${t("save_profile")}</button>
           </div>
         </form>
       </section>
 
       <section class="card">
-        <h2 class="card-title">Help & Quick Links</h2>
-        <p class="card-caption" style="margin-bottom:12px;">Need help using AGRINEX? Open the simple guide or jump right into a section:</p>
+        <h2 class="card-title">${t("help_quick_links")}</h2>
+        <p class="card-caption" style="margin-bottom:12px;">${t("help_quick_sub")}</p>
         <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <button class="btn btn-primary btn-sm" data-view="help" type="button">Open Help Guide</button>
-          <button class="btn btn-secondary btn-sm" data-view="crops" type="button">Open Crops & Fields</button>
-          <button class="btn btn-secondary btn-sm" data-view="weather" type="button">Open Weather</button>
-          <button class="btn btn-secondary btn-sm" data-view="ai-scan" type="button">Open AI Scan</button>
+          <button class="btn btn-primary btn-sm" data-view="help" type="button">${t("open_help_guide")}</button>
+          <button class="btn btn-secondary btn-sm" data-view="crops" type="button">${t("open_crops")}</button>
+          <button class="btn btn-secondary btn-sm" data-view="weather" type="button">${t("open_weather")}</button>
+          <button class="btn btn-secondary btn-sm" data-view="ai-scan" type="button">${t("open_ai_scan")}</button>
         </div>
       </section>
     `;
@@ -2520,9 +3106,15 @@
         state.settings.areaUnit = String(fd.get("areaUnit"));
         state.settings.dailyBudgetL = Math.max(500, Number(fd.get("dailyBudgetL")) || 4500);
         state.settings.autoMode = Boolean(settingsForm.querySelector("#setAutoMode")?.checked);
+        const pickedLang = String(fd.get("lang") || state.settings.lang);
+        if (["en", "hi", "hinglish"].includes(pickedLang)) {
+          state.settings.lang = pickedLang;
+          helpLang = pickedLang === "en" ? "en" : "hi";
+          aiLanguage = pickedLang === "hi" ? "Hindi" : pickedLang === "hinglish" ? "Hinglish" : "English";
+        }
         saveState();
         render();
-        showToast("Settings saved");
+        showToast(getLang() === "hi" ? "प्रोफाइल सेव हो गई" : "Profile saved");
       });
     }
   }
@@ -2779,6 +3371,12 @@
     btn.addEventListener("click", () => setAuthMode(btn.dataset.authMode));
   });
 
+  const langToggleBtn = document.getElementById("langToggleBtn");
+  if (langToggleBtn) langToggleBtn.addEventListener("click", cycleAppLanguage);
+
+  const authLangBtn = document.getElementById("authLangBtn");
+  if (authLangBtn) authLangBtn.addEventListener("click", cycleAppLanguage);
+
   const authThemeBtn = document.getElementById("authThemeBtn");
   if (authThemeBtn) {
     authThemeBtn.addEventListener("click", () => {
@@ -2814,7 +3412,7 @@
   if (authDemoBtn) {
     authDemoBtn.addEventListener("click", () => {
       authSession = {
-        name: state.settings.userName || "Manish",
+        name: state.settings.userName || "Farmer",
         contact: "demo@agrinex.app",
         demo: true,
         at: new Date().toISOString()

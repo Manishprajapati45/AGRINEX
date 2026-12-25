@@ -651,7 +651,7 @@
       if (!raw) return clone(DEFAULT_STATE);
       const parsed = JSON.parse(raw);
       const mergedSettings = { ...clone(DEFAULT_STATE.settings), ...(parsed.settings || {}) };
-      if (!mergedSettings.userName || mergedSettings.userName === "Manish") {
+      if (!mergedSettings.userName || /^manish(\s+(kumar|prajapati))?$/i.test(String(mergedSettings.userName).trim())) {
         mergedSettings.userName = "Farmer";
       }
       if (!["en", "hi", "hinglish"].includes(mergedSettings.lang)) {
@@ -3411,8 +3411,10 @@
   const authDemoBtn = document.getElementById("authDemoBtn");
   if (authDemoBtn) {
     authDemoBtn.addEventListener("click", () => {
+      state.settings.userName = "Farmer";
+      saveState();
       authSession = {
-        name: state.settings.userName || "Farmer",
+        name: "Farmer",
         contact: "demo@agrinex.app",
         demo: true,
         at: new Date().toISOString()
@@ -3422,7 +3424,7 @@
       applyAuthVisibility();
       render();
       checkAiHealth();
-      showToast(`Welcome back, ${authSession.name}!`);
+      showToast(`Welcome, ${displayUserName()}!`);
     });
   }
 

@@ -2932,6 +2932,257 @@ html[data-theme="dark"] .ai-dropzone.dragover {
   .ai-history-list { grid-template-columns: 1fr; }
 }
 
+/* ==========================================================================
+   Help & Simple User Guide Section
+   ========================================================================== */
+.help-hero-card {
+  background: linear-gradient(130deg, #124a2e 0%, #1a6b3f 54%, #0c7490 100%);
+  color: #fff;
+  border-radius: 22px;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  box-shadow: 0 12px 28px rgba(18, 74, 46, 0.24);
+}
+
+.help-eyebrow {
+  display: inline-flex;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.help-hero-title {
+  margin: 8px 0 4px;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.help-hero-sub {
+  margin: 0;
+  font-size: 0.88rem;
+  opacity: 0.9;
+  max-width: 52ch;
+}
+
+.help-lang-switch {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.help-lang-switch .chip {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.help-lang-switch .chip.active {
+  background: #fff;
+  color: #124a2e;
+  border-color: #fff;
+}
+
+.help-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.help-step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.help-step-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.help-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.92rem;
+  flex-shrink: 0;
+}
+
+.help-step-num.green { background: var(--green-soft); color: var(--green-dark); }
+.help-step-num.water { background: var(--water-soft); color: var(--water); }
+.help-step-num.emerald { background: rgba(16, 185, 129, 0.16); color: #047857; }
+.help-step-num.amber { background: var(--amber-soft); color: var(--amber); }
+.help-step-num.purple { background: rgba(124, 58, 237, 0.14); color: #6d28d9; }
+
+html[data-theme="dark"] .help-step-num.emerald { color: #34d399; }
+html[data-theme="dark"] .help-step-num.purple { color: #c4b5fd; }
+
+.help-step-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.help-step-desc {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+  flex: 1;
+}
+
+.help-step-btn {
+  align-self: flex-start;
+}
+
+.help-tips-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Connect Device Guide Cards (Bluetooth & Wi-Fi) */
+.help-connect-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.help-connect-box {
+  border-radius: 16px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.help-connect-box.bt {
+  border-color: rgba(37, 99, 235, 0.25);
+  background: linear-gradient(155deg, rgba(239, 246, 255, 0.85), var(--bg));
+}
+
+.help-connect-box.wifi {
+  border-color: rgba(16, 185, 129, 0.28);
+  background: linear-gradient(155deg, rgba(236, 253, 245, 0.85), var(--bg));
+}
+
+html[data-theme="dark"] .help-connect-box.bt {
+  background: linear-gradient(155deg, rgba(30, 58, 138, 0.22), var(--bg));
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+html[data-theme="dark"] .help-connect-box.wifi {
+  background: linear-gradient(155deg, rgba(6, 78, 59, 0.24), var(--bg));
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.help-connect-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.help-connect-head h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.help-connect-head span {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.help-connect-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.help-connect-box.bt .help-connect-icon {
+  background: rgba(37, 99, 235, 0.14);
+  color: #1d4ed8;
+}
+
+.help-connect-box.wifi .help-connect-icon {
+  background: rgba(16, 185, 129, 0.16);
+  color: #047857;
+}
+
+html[data-theme="dark"] .help-connect-box.bt .help-connect-icon { color: #93c5fd; }
+html[data-theme="dark"] .help-connect-box.wifi .help-connect-icon { color: #6ee7b7; }
+
+.help-connect-steps {
+  margin: 0;
+  padding-left: 19px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.help-led-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.help-led-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.help-led-pill .led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.led.blue { background: #3b82f6; box-shadow: 0 0 6px rgba(59, 130, 246, 0.6); }
+.led.green { background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.6); }
+.led.amber { background: #f59e0b; box-shadow: 0 0 6px rgba(245, 158, 11, 0.6); }
+
+@media (max-width: 820px) {
+  .help-steps-grid { grid-template-columns: 1fr; }
+  .help-connect-grid { grid-template-columns: 1fr; }
+  .help-hero-card { padding: 18px; }
+}
+
 /* Mobile Bottom Nav — iPhone Liquid Glass Floating Dock */
 .bottom-nav {
   display: none;

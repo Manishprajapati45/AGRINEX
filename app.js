@@ -235,6 +235,7 @@
   let state = loadState();
   let currentView = "overview";
   let cropFilter = "All";
+  let helpLang = "en"; // "en" | "hi" (Easy English / Simple Hinglish)
 
   // Live Weather State (Open-Meteo — Free, No API Key Required)
   let liveWeather = {
@@ -558,10 +559,10 @@
       if (data.configured) {
         aiStatus = { state: "ready", model: data.model || "gemini-4-hydrogen", message: "AI Ready" };
       } else {
-        aiStatus = { state: "missing", model: data.model || "gemini-4-hydrogen", message: "Add API Key in .env" };
+        aiStatus = { state: "missing", model: data.model || "gemini-4-hydrogen", message: "AI Unavailable" };
       }
     } catch {
-      aiStatus = { state: "offline", model: "gemini-4-hydrogen", message: "Start node server.js" };
+      aiStatus = { state: "offline", model: "gemini-4-hydrogen", message: "Offline" };
     }
     if (currentView === "ai-scan") render();
   }
@@ -798,6 +799,11 @@
       title: () => "Weather",
       subtitle: () => `${state.settings.location} · Live forecast`,
       actionLabel: "Clear Alerts"
+    },
+    help: {
+      title: () => "Help & Guide",
+      subtitle: () => "How to use AGRINEX in simple words",
+      actionLabel: "AI Scan"
     },
     settings: {
       title: () => "Profile",
@@ -1441,9 +1447,7 @@
               <strong>Upload a photo to get started</strong>
               <span>${aiStatus.state === "ready"
                 ? "Select a clear crop, leaf, fruit, or soil photo for instant condition & solution suggestions."
-                : aiStatus.state === "missing"
-                  ? `Add your <code class="mono">GEMINI_API_KEY</code> inside <code class="mono">.env</code> and restart the server.`
-                  : `Start the server with <code class="mono">npm start</code> for live AI analysis.`}</span>
+                : "AI crop analysis is temporarily unavailable. Please try again shortly."}</span>
             </div>
           `}
         </article>
@@ -1811,7 +1815,7 @@
         <div class="card-header">
           <div>
             <h2 class="card-title">Profile & Preferences</h2>
-            <p class="card-caption">Changes save automatically to localStorage and update all readouts immediately.</p>
+            <p class="card-caption">Changes save automatically and update all readouts immediately.</p>
           </div>
         </div>
         <form id="settingsForm" class="form-grid">
@@ -1871,18 +1875,224 @@
       </section>
 
       <section class="card">
-        <h2 class="card-title">Integration Hooks</h2>
-        <p class="card-caption" style="margin-bottom:10px;">Quick links & API configuration:</p>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <h2 class="card-title">Help & Quick Links</h2>
+        <p class="card-caption" style="margin-bottom:12px;">Need help using AGRINEX? Open the simple guide or jump right into a section:</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-primary btn-sm" data-view="help" type="button">Open Help Guide</button>
           <button class="btn btn-secondary btn-sm" data-view="crops" type="button">Open Crops & Fields</button>
-          <button class="btn btn-secondary btn-sm" data-view="weather" type="button">Open Weather & Alerts</button>
+          <button class="btn btn-secondary btn-sm" data-view="weather" type="button">Open Weather</button>
           <button class="btn btn-secondary btn-sm" data-view="ai-scan" type="button">Open AI Scan</button>
         </div>
-        <div class="list-row-sub" style="line-height:1.7;color:var(--text-secondary);">
-          1. Copy <code class="mono">.env.example</code> to <code class="mono">.env</code> and paste your <code class="mono">GEMINI_API_KEY</code>.<br/>
-          2. Start the backend server with <code class="mono">npm start</code> (serves app + secure <code class="mono">/api/analyze</code> endpoint).<br/>
-          3. Wire <code class="mono">toggleZone()</code> to your valve relay endpoint (ESP32, MQTT, or LoRaWAN gateway).
+      </section>
+    `;
+  }
+
+  function renderHelp() {
+    const isHi = helpLang === "hi";
+    const steps = isHi
+      ? [
+          {
+            num: "1",
+            title: "Home Screen (Dashboard)",
+            color: "green",
+            desc: "Yahan ek nazar mein sab kuch dikhta hai — live weather, Soil Moisture ring, Monthly Water Usage graph, aur Irrigation Zone card jo batata hai paani dalna hai ya nahi, kab dalna hai, aur kitna time.",
+            cta: "Go to Home",
+            view: "overview"
+          },
+          {
+            num: "2",
+            title: "Weather (Live Mausam)",
+            color: "water",
+            desc: "Weather tab khol kar apna gaon ya city search karo, ya 'Use GPS' dabao. Real temperature, humidity, hawa (wind), baarish ka chance, aur aane wale 7 din ka forecast turant mil jayega.",
+            cta: "Open Weather",
+            view: "weather"
+          },
+          {
+            num: "3",
+            title: "AI Scan (Fasal Doctor)",
+            color: "emerald",
+            desc: "Apni fasal, patte (leaf), phal, ya mitti ki saaf photo upload karo ya camera se khicho. Language chuno (English, Hinglish, Hindi) aur 'Analyze with AI' dabao — AI bimari/condition aur aasan ilaj bata dega.",
+            cta: "Try AI Scan",
+            view: "ai-scan"
+          },
+          {
+            num: "4",
+            title: "Schedules (Auto Paani)",
+            color: "amber",
+            desc: "Apni marzi se watering ka time, din (Mon–Sun), aur duration set karo. Switch ON/OFF karke kabhi bhi automatic paani chalu ya band kar sakte ho.",
+            cta: "Open Schedules",
+            view: "schedules"
+          },
+          {
+            num: "5",
+            title: "Profile & Dark/Day Mode",
+            color: "purple",
+            desc: "Profile mein apna naam, farm ka naam, units (°C/°F, L/gal, ha/ac), aur daily water budget change karo. Upar header se kabhi bhi Day ya Dark mode switch kar sakte ho.",
+            cta: "Open Profile",
+            view: "settings"
+          }
+        ]
+      : [
+          {
+            num: "1",
+            title: "Home Screen (Overview)",
+            color: "green",
+            desc: "See everything at a glance — live weather, Soil Moisture ring, Monthly Water Usage chart, and the Irrigation Zone card that clearly tells you if water is needed, when to water, and for how long.",
+            cta: "Go to Home",
+            view: "overview"
+          },
+          {
+            num: "2",
+            title: "Weather (Live Forecast)",
+            color: "water",
+            desc: "Open the Weather tab, search your city or village, or tap 'Use GPS'. You immediately get live temperature, humidity, wind speed, rain chance, hourly updates, and a 7-day forecast.",
+            cta: "Open Weather",
+            view: "weather"
+          },
+          {
+            num: "3",
+            title: "AI Scan (Crop Doctor)",
+            color: "emerald",
+            desc: "Upload or take a clear photo of a leaf, crop, fruit, or soil in daylight. Choose English, Hinglish, or Hindi and tap 'Analyze with AI' to get the condition, cause, solution steps, and watering advice.",
+            cta: "Try AI Scan",
+            view: "ai-scan"
+          },
+          {
+            num: "4",
+            title: "Schedules (Auto Watering)",
+            color: "amber",
+            desc: "Set automatic watering times, repeat days, and duration for any zone. Flip the toggle switch on or off anytime.",
+            cta: "Open Schedules",
+            view: "schedules"
+          },
+          {
+            num: "5",
+            title: "Profile & Day / Dark Mode",
+            color: "purple",
+            desc: "Update your name, farm name, units (°C/°F, L/gal, ha/ac), and daily water budget inside Profile. Switch between Day and Dark mode using the Sun/Moon button in the header.",
+            cta: "Open Profile",
+            view: "settings"
+          }
+        ];
+
+    const tips = isHi
+      ? [
+          "AI Scan ke liye din ki roshni mein close-up photo lo taaki sahi jawab mile.",
+          "Photos apne aap compress ho jati hain, toh slow internet par bhi fast upload hota hai.",
+          "Home screen ke 'Soil Temperature' button se har zone ki mitti ka temperature check kar sakte ho.",
+          "Severe fasal bimari ya dawai ke liye hamesha local krishi expert se zaroor confirm karo."
+        ]
+      : [
+          "Take AI Scan photos in bright daylight and close up for the most accurate results.",
+          "Photos are automatically compressed in your browser so uploads stay fast on mobile data.",
+          "Tap 'Soil Temperature' on Home to check root-zone warmth across all fields.",
+          "Always confirm severe crop diseases or chemical treatments with a local agricultural expert."
+        ];
+
+    return `
+      <section class="help-hero-card">
+        <div>
+          <span class="help-eyebrow">${isHi ? "Aasan Guide" : "Simple Guide"}</span>
+          <h2 class="help-hero-title">${isHi ? "AGRINEX kaise use kare?" : "How to use AGRINEX"}</h2>
+          <p class="help-hero-sub">${isHi ? "Bas 5 simple steps mein apna farm, weather aur AI crop scan smartly manage karo." : "Manage your farm, live weather, watering schedule, and AI crop checks in 5 simple steps."}</p>
         </div>
+        <div class="help-lang-switch" role="tablist" aria-label="Help language">
+          <button class="chip ${helpLang === "en" ? "active" : ""}" data-help-lang="en" type="button">Easy English</button>
+          <button class="chip ${helpLang === "hi" ? "active" : ""}" data-help-lang="hi" type="button">Hinglish</button>
+        </div>
+      </section>
+
+      <section class="help-steps-grid">
+        ${steps.map((st) => `
+          <article class="card help-step-card">
+            <div class="help-step-top">
+              <span class="help-step-num ${st.color}">${st.num}</span>
+              <h3 class="help-step-title">${escapeHtml(st.title)}</h3>
+            </div>
+            <p class="help-step-desc">${escapeHtml(st.desc)}</p>
+            <button class="btn btn-secondary btn-sm help-step-btn" data-view="${st.view}" type="button">${escapeHtml(st.cta)} →</button>
+          </article>
+        `).join("")}
+      </section>
+
+      <!-- Connect Soil Sensor Hardware (Bluetooth & Wi-Fi) -->
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">${isHi ? "Sensor Device Kaise Connect Kare? (Bluetooth & Wi-Fi)" : "Connect Soil Sensor Device (Bluetooth & Wi-Fi)"}</h2>
+            <p class="card-caption">${isHi ? "Mitti ki nami (moisture) aur temperature live dekhne ke liye device connect karein" : "Pair your AGRINEX sensor to view live soil moisture & soil temperature readings"}</p>
+          </div>
+        </div>
+
+        <div class="help-connect-grid">
+          <div class="help-connect-box bt">
+            <div class="help-connect-head">
+              <span class="help-connect-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6.5 6.5 17.5 17.5 12 23 12 1 17.5 6.5 6.5 17.5"/></svg>
+              </span>
+              <div>
+                <h3>${isHi ? "Bluetooth Se Connect" : "Connect via Bluetooth"}</h3>
+                <span>${isHi ? "Khet mein paas se quick setup" : "Quick nearby pairing in the field"}</span>
+              </div>
+            </div>
+            <ol class="help-connect-steps">
+              ${isHi ? `
+                <li>Sensor device ko <strong>ON</strong> karein (blue light blink karegi).</li>
+                <li>Apne phone ka <strong>Bluetooth ON</strong> karein aur device ke paas rahein.</li>
+                <li>Phone settings ya app mein <strong>AGRINEX-Sensor</strong> choose karke pair karein.</li>
+                <li>Connect hote hi <strong>Soil Moisture</strong> aur <strong>Soil Temperature</strong> app mein show hone lagenge.</li>
+              ` : `
+                <li>Turn <strong>ON</strong> your soil sensor device (the blue light will blink).</li>
+                <li>Switch <strong>ON Bluetooth</strong> on your phone and stand close to the device.</li>
+                <li>Select <strong>AGRINEX-Sensor</strong> to pair with the app.</li>
+                <li>Once paired, live <strong>Soil Moisture</strong> and <strong>Soil Temperature</strong> appear automatically.</li>
+              `}
+            </ol>
+          </div>
+
+          <div class="help-connect-box wifi">
+            <div class="help-connect-head">
+              <span class="help-connect-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></svg>
+              </span>
+              <div>
+                <h3>${isHi ? "Wi-Fi Se Connect" : "Connect via Wi-Fi"}</h3>
+                <span>${isHi ? "Kahin se bhi 24×7 live reading" : "Remote 24/7 live readings anywhere"}</span>
+              </div>
+            </div>
+            <ol class="help-connect-steps">
+              ${isHi ? `
+                <li>Device ko <strong>ON</strong> karein aur phone Wi-Fi mein <strong>AGRINEX-Setup</strong> se connect karein (ya Bluetooth se setup kholein).</li>
+                <li>Screen par apna <strong>2.4 GHz farm/home Wi-Fi naam</strong> select karein.</li>
+                <li>Apna Wi-Fi <strong>password</strong> daal kar <strong>Save &amp; Connect</strong> dabayein.</li>
+                <li>Green light steady hote hi device online ho jayega — ab kahin se bhi live reading dekho!</li>
+              ` : `
+                <li>Power <strong>ON</strong> the device and join the <strong>AGRINEX-Setup</strong> Wi-Fi hotspot on your phone (or open setup via Bluetooth).</li>
+                <li>Choose your <strong>2.4 GHz home or farm Wi-Fi network</strong>.</li>
+                <li>Enter the Wi-Fi <strong>password</strong> and tap <strong>Save &amp; Connect</strong>.</li>
+                <li>When the green light turns solid, your sensor is online — check live readings from anywhere!</li>
+              `}
+            </ol>
+          </div>
+        </div>
+
+        <div class="help-led-row">
+          <span class="help-led-pill"><i class="led blue"></i>${isHi ? "Blue Blinking = Pair karne ke liye ready" : "Blue Blinking = Ready to pair"}</span>
+          <span class="help-led-pill"><i class="led green"></i>${isHi ? "Green Solid = Connected" : "Green Solid = Connected"}</span>
+          <span class="help-led-pill"><i class="led amber"></i>${isHi ? "Amber Blinking = Weak Wi-Fi / Low Battery" : "Amber Blinking = Weak signal / Low battery"}</span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">${isHi ? "Quick Tips (Zaroori Baatein)" : "Quick Tips"}</h2>
+            <p class="card-caption">${isHi ? "Best result ke liye in baaton ka dhyan rakho" : "Helpful reminders for best results"}</p>
+          </div>
+        </div>
+        <ul class="help-tips-list">
+          ${tips.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
+        </ul>
       </section>
     `;
   }
@@ -2238,6 +2448,7 @@
       case "schedules": content.innerHTML = renderSchedules(); break;
       case "crops": content.innerHTML = renderCrops(); break;
       case "weather": content.innerHTML = renderWeather(); break;
+      case "help": content.innerHTML = renderHelp(); break;
       case "settings": content.innerHTML = renderSettings(); break;
     }
 
@@ -2352,6 +2563,13 @@
     const cropFilterBtn = e.target.closest("[data-crop-filter]");
     if (cropFilterBtn) {
       cropFilter = cropFilterBtn.dataset.cropFilter;
+      render();
+      return;
+    }
+
+    const helpLangBtn = e.target.closest("[data-help-lang]");
+    if (helpLangBtn) {
+      helpLang = helpLangBtn.dataset.helpLang;
       render();
       return;
     }
@@ -2472,6 +2690,10 @@
       saveState();
       render();
       showToast("Cleared acknowledged alerts");
+    } else if (currentView === "help") {
+      currentView = "ai-scan";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } else if (currentView === "settings") {
       resetDemoData();
     } else {

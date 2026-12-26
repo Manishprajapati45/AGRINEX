@@ -1688,10 +1688,11 @@
           </div>
 
           <div class="hero-telemetry" aria-label="At-a-glance weather, ET0, and water budget">
-            <div class="hero-stat hero-stat-clickable" data-view="weather" role="button" tabindex="0" title="${t("open_weather")}">
+            <div class="hero-stat hero-stat-clickable" data-view="weather" role="button" tabindex="0" title="${t("open_weather")}" aria-label="${t("open_weather")}">
               <span class="hero-stat-label">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M2 12h2"/><path d="M20 12h2"/></svg>
                 ${liveWeather.isLive ? t("live_weather") : t("weather")}
+                <svg class="hero-stat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
               </span>
               <strong class="hero-stat-value mono">${fmtTemp(heroTempC)}</strong>
               <span class="hero-stat-sub">${t("low")} ${fmtTemp(todayWx.lowC)} · ${heroRain}% ${t("rain")}</span>
@@ -1721,7 +1722,7 @@
         </article>
 
         <!-- Row 2 Left: Big Average Soil Moisture Gauge Ring -->
-        <article class="bento-tile card-theme-soil bento-span-4">
+        <article class="bento-tile card-theme-soil bento-span-5">
           <div class="bento-tile-header">
             <div>
               <span class="bento-eyebrow">${t("field_hydration")}</span>
@@ -1742,7 +1743,7 @@
         </article>
 
         <!-- Row 2 Right: Monthly Water Usage Chart (Per Hour) -->
-        <article class="bento-tile card-theme-water bento-span-8">
+        <article class="bento-tile card-theme-water bento-span-7">
           <div class="bento-tile-header">
             <div style="min-width:0;">
               <span class="bento-eyebrow">${t("consumption_trend")}</span>
@@ -1841,7 +1842,7 @@
                     ${isRunning
                       ? `<button class="btn btn-danger-soft btn-sm" data-action="stop-all" type="button">${t("stop_watering")}</button>`
                       : needsWater
-                        ? `<button class="btn btn-water btn-sm" data-action="irrigate-low" type="button">${t("start_watering_2hr")}</button>`
+                        ? `<button class="btn btn-primary btn-sm" data-action="irrigate-low" type="button">${t("start_watering_2hr")}</button>`
                         : `<button class="btn btn-secondary btn-sm" data-view="irrigation" type="button">${t("open_controls")}</button>`}
                     <button class="btn btn-secondary btn-sm" data-view="schedules" type="button">${t("change_time")}</button>
                   </div>
@@ -1896,7 +1897,7 @@
 
         <div class="bento-zone-footer">
           <span class="mini-stat-label">Flow: <strong class="mono" style="color:var(--text)">${fmtFlow(z.flowRateLpm)}</strong></span>
-          <button class="btn btn-sm ${z.running ? "btn-danger-soft" : "btn-water"}" data-toggle-zone="${z.id}" type="button">
+          <button class="btn btn-sm ${z.running ? "btn-danger-soft" : "btn-primary"}" data-toggle-zone="${z.id}" type="button">
             ${z.running ? "Stop Valve" : `Start (${z.durationMin}m)`}
           </button>
         </div>
@@ -2128,7 +2129,7 @@
                     ${[10, 15, 20, 25, 30, 35, 45, 60].map((m) => `<option value="${m}" ${z.durationMin === m ? "selected" : ""}>${m} min</option>`).join("")}
                   </select>
                 </div>
-                <button class="btn btn-sm ${z.running ? "btn-danger-soft" : "btn-water"}" data-toggle-zone="${z.id}" type="button">
+                <button class="btn btn-sm ${z.running ? "btn-danger-soft" : "btn-primary"}" data-toggle-zone="${z.id}" type="button">
                   ${z.running ? "Stop Valve" : "Start Irrigation"}
                 </button>
               </div>

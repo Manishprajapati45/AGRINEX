@@ -1102,9 +1102,10 @@ html[data-theme="dark"] .mobile-logo-img {
 }
 
 .btn-sm {
-  padding: 6px 11px;
-  font-size: 0.8rem;
-  border-radius: 8px;
+  min-height: 36px;
+  padding: 7px 14px;
+  font-size: var(--fs-sm);
+  border-radius: var(--radius-sm);
 }
 
 .icon-btn {
@@ -1291,7 +1292,9 @@ html[data-theme="dark"] .mobile-logo-img {
 
 .bento-span-12 { grid-column: span 12; }
 .bento-span-8 { grid-column: span 8; }
+.bento-span-7 { grid-column: span 7; }
 .bento-span-6 { grid-column: span 6; }
+.bento-span-5 { grid-column: span 5; }
 .bento-span-4 { grid-column: span 4; }
 
 .bento-stack {
@@ -1313,9 +1316,9 @@ html[data-theme="dark"] .mobile-logo-img {
 
 .bento-tile-header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
   margin-bottom: 14px;
 }
 
@@ -1618,13 +1621,13 @@ html[data-theme="dark"] .card-theme-schedule .list-row {
   background: rgba(255, 255, 255, 0.11);
   border: 1px solid rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(8px);
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   padding: 11px 13px;
   display: flex;
   flex-direction: column;
   gap: 4px;
   min-width: 0;
-  transition: background 0.15s ease, transform 0.15s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
 .hero-stat-clickable {
@@ -1633,18 +1636,37 @@ html[data-theme="dark"] .card-theme-schedule .list-row {
 
 .hero-stat-clickable:hover {
   background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.34);
   transform: translateY(-1px);
+}
+
+.hero-stat-clickable:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.hero-stat-chevron {
+  margin-left: auto;
+  width: 14px;
+  height: 14px;
+  opacity: 0.85;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.hero-stat-clickable:hover .hero-stat-chevron {
+  transform: translateX(2px);
 }
 
 .hero-stat-label {
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  opacity: 0.82;
+  letter-spacing: 0.05em;
+  opacity: 0.88;
 }
 
 .hero-stat-label svg {
@@ -1654,15 +1676,15 @@ html[data-theme="dark"] .card-theme-schedule .list-row {
 }
 
 .hero-stat-value {
-  font-size: 1.25rem;
+  font-size: var(--fs-lg);
   font-weight: 800;
   letter-spacing: -0.025em;
   line-height: 1.15;
 }
 
 .hero-stat-sub {
-  font-size: 0.74rem;
-  opacity: 0.84;
+  font-size: var(--fs-sm);
+  opacity: 0.88;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1670,7 +1692,7 @@ html[data-theme="dark"] .card-theme-schedule .list-row {
 
 .hero-budget-track {
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.22);
   overflow: hidden;
   margin-top: 2px;
@@ -1781,19 +1803,19 @@ html[data-theme="dark"] .card-theme-schedule .list-row {
 
 .meta-pill {
   background: var(--bg);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   padding: 9px 11px;
   text-align: center;
 }
 
 .meta-pill-label {
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   color: var(--text-muted);
   font-weight: 600;
 }
 
 .meta-pill-value {
-  font-size: 0.92rem;
+  font-size: var(--fs-base);
   font-weight: 800;
   color: var(--text);
   margin-top: 2px;
@@ -1803,7 +1825,7 @@ html[data-theme="dark"] .card-theme-schedule .list-row {
 .irrigation-decision-card {
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   padding: 20px;
   display: flex;
   align-items: center;
@@ -1871,13 +1893,19 @@ html[data-theme="dark"] .card-theme-schedule .list-row {
 }
 
 .decision-metrics .meta-pill {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  padding: 11px 12px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 4px 12px;
+  text-align: left;
+}
+
+.decision-metrics .meta-pill + .meta-pill {
+  border-left: 1px solid var(--border);
 }
 
 .decision-metrics .meta-pill-value {
-  font-size: 0.96rem;
+  font-size: var(--fs-md);
 }
 
 .decision-actions {
@@ -1892,8 +1920,12 @@ html[data-theme="dark"] .irrigation-decision-card.wet {
 }
 
 html[data-theme="dark"] .decision-metrics .meta-pill {
-  background: rgba(255, 255, 255, 0.04);
-  border-color: var(--border);
+  background: transparent;
+  border: 0;
+}
+
+html[data-theme="dark"] .decision-metrics .meta-pill + .meta-pill {
+  border-left: 1px solid var(--border);
 }
 
 /* Bento Zone Cards with Moisture Rings */
@@ -3408,7 +3440,7 @@ html[data-theme="dark"] .bottom-nav-item.active {
   .two-col { grid-template-columns: 1fr; }
   .forecast-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .advisory-banner { grid-template-columns: 1fr; gap: 18px; }
-  .bento-span-8, .bento-span-4 { grid-column: span 12; }
+  .bento-span-8, .bento-span-7, .bento-span-5, .bento-span-4 { grid-column: span 12; }
   .bento-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 

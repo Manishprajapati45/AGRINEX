@@ -688,14 +688,15 @@ html[data-theme="dark"] .pw-toggle-btn:hover {
   align-items: center;
   text-align: center;
   gap: 8px;
-  padding: 6px 6px 18px;
+  padding: 6px 6px 12px;
   margin-bottom: 10px;
   border-bottom: 1px solid var(--border);
 }
 
 .brand-logo-img {
-  width: 142px;
-  height: auto;
+  width: auto;
+  max-width: 152px;
+  height: 72px;
   display: block;
   object-fit: contain;
   user-select: none;
@@ -1089,6 +1090,17 @@ html[data-theme="dark"] .mobile-logo-img {
 
 .btn-secondary:hover {
   background: var(--surface-hover);
+}
+
+html[data-theme="dark"] .btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.24);
+  color: var(--text);
+}
+
+html[data-theme="dark"] .btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.36);
 }
 
 .btn-danger-soft {
@@ -1543,12 +1555,12 @@ html[data-theme="dark"] .card-theme-schedule .list-row {
   overflow: hidden;
   background: linear-gradient(125deg, #0f3c25 0%, #175e38 50%, #0b657d 100%);
   color: #fff;
-  border-radius: 20px;
-  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 20px;
+  grid-template-columns: 1fr;
+  align-items: stretch;
+  gap: 14px;
   box-shadow: 0 12px 28px rgba(15, 60, 37, 0.2);
 }
 
@@ -1567,23 +1579,25 @@ html[data-theme="dark"] .card-theme-schedule .list-row {
   position: relative;
   z-index: 1;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 .advisory-kicker {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  align-self: flex-start;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.18);
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
 }
 
 .advisory-title {
@@ -1884,14 +1898,14 @@ html[data-theme="dark"] .card-theme-schedule .list-row {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
 }
 
 .decision-head {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 2px;
 }
 
 .decision-title {

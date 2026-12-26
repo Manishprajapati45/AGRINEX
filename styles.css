@@ -1240,23 +1240,35 @@ html[data-theme="dark"] .mobile-logo-img {
   gap: 16px;
 }
 
-/* Badges & Pills */
+/* Badges & Pills — Flat non-button status readouts */
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3px 9px;
-  border-radius: 999px;
-  font-size: 0.74rem;
+  gap: 6px;
+  padding: 2px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: var(--fs-xs);
   font-weight: 700;
+  letter-spacing: 0.02em;
   white-space: nowrap;
 }
 
-.badge-ok { background: var(--green-soft); color: var(--green-dark); }
-.badge-water { background: var(--water-soft); color: var(--water); }
-.badge-warn { background: var(--amber-soft); color: var(--amber); }
-.badge-danger { background: var(--danger-soft); color: var(--danger); }
-.badge-neutral { background: var(--surface-muted); color: var(--text-secondary); }
+.badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.badge-ok { background: transparent; color: var(--green-dark); }
+.badge-water { background: transparent; color: var(--water); }
+.badge-warn { background: transparent; color: var(--amber); }
+.badge-danger { background: transparent; color: var(--danger); }
+.badge-neutral { background: transparent; color: var(--text-secondary); }
 
 .filter-row {
   display: flex;
@@ -1369,9 +1381,17 @@ html[data-theme="dark"] .mobile-logo-img {
 }
 
 .card-theme-soil .badge {
-  background: rgba(255, 255, 255, 0.18);
+  background: transparent;
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  border: 0;
+}
+
+.card-theme-soil .badge.badge-warn {
+  color: #fde68a;
+}
+
+.card-theme-soil .badge.badge-ok {
+  color: #bbf7d0;
 }
 
 .card-theme-soil .ring-track {
@@ -1445,7 +1465,7 @@ html[data-theme="dark"] .mobile-logo-img {
 }
 
 .card-theme-schedule .switch input:checked + .slider {
-  background: #d97706;
+  background: var(--green);
 }
 
 .card-theme-schedule .list-row {
@@ -1510,7 +1530,7 @@ html[data-theme="dark"] .card-theme-schedule .bento-eyebrow {
 }
 
 html[data-theme="dark"] .card-theme-schedule .switch input:checked + .slider {
-  background: #f59e0b;
+  background: var(--green);
 }
 
 html[data-theme="dark"] .card-theme-schedule .list-row {
@@ -1827,7 +1847,8 @@ html[data-theme="dark"] .card-theme-schedule .list-row {
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 20px;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 24px;
   flex: 1;
@@ -1898,6 +1919,10 @@ html[data-theme="dark"] .card-theme-schedule .list-row {
   border-radius: 0;
   padding: 4px 12px;
   text-align: left;
+}
+
+.decision-metrics .meta-pill:first-child {
+  padding-left: 0;
 }
 
 .decision-metrics .meta-pill + .meta-pill {

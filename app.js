@@ -1530,12 +1530,12 @@
     // Dashed budget reference pill
     const budgetY = baseLineY - ((budgetPerHr - minVal) / Math.max(1, maxVal - minVal)) * chartH;
     const budgetLabel = `Budget ${fmtFlowHr(budgetPerHr)}`;
-    const pillW = Math.max(92, budgetLabel.length * 6.5 + 14);
+    const pillW = Math.max(108, budgetLabel.length * 7.2 + 18);
     const budgetLine = `
-      <line x1="${padL}" y1="${budgetY.toFixed(1)}" x2="${width - padR}" y2="${budgetY.toFixed(1)}" stroke="${budgetColor}" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.85" />
-      <g transform="translate(${(width - padR - pillW).toFixed(1)}, ${(budgetY - 19).toFixed(1)})">
-        <rect width="${pillW.toFixed(1)}" height="17" rx="8.5" fill="${isDark ? "rgba(251,191,36,0.16)" : "rgba(217,119,6,0.12)"}" stroke="${isDark ? "rgba(251,191,36,0.35)" : "rgba(217,119,6,0.28)"}" stroke-width="0.8" />
-        <text x="${(pillW / 2).toFixed(1)}" y="11.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="${budgetColor}" font-family="JetBrains Mono, monospace">${budgetLabel}</text>
+      <line x1="${padL}" y1="${budgetY.toFixed(1)}" x2="${width - padR}" y2="${budgetY.toFixed(1)}" stroke="${budgetColor}" stroke-width="1.6" stroke-dasharray="5 5" opacity="0.95" />
+      <g transform="translate(${(width - padR - pillW).toFixed(1)}, ${(budgetY - 23).toFixed(1)})">
+        <rect width="${pillW.toFixed(1)}" height="21" rx="10.5" fill="${isDark ? "rgba(251,191,36,0.28)" : "rgba(217,119,6,0.16)"}" stroke="${budgetColor}" stroke-width="1.1" />
+        <text x="${(pillW / 2).toFixed(1)}" y="14" text-anchor="middle" font-size="11" font-weight="800" fill="${isDark ? "#fef3c7" : "#92400e"}" font-family="JetBrains Mono, monospace">${budgetLabel}</text>
       </g>`;
 
     // Peak point highlight (max usage month)
@@ -1679,11 +1679,14 @@
               ${t("weather_forecast")}
             </span>
             <div class="advisory-actions">
-              <button class="btn btn-light btn-sm" data-action="open-soil-temp-modal" type="button">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+              <button class="btn btn-ghost-light btn-sm" data-action="open-soil-temp-modal" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
                 ${t("soil_temperature")}
               </button>
-              <button class="btn btn-ghost-light btn-sm" data-view="weather" type="button">${t("seven_day_forecast")}</button>
+              <button class="btn btn-ghost-light btn-sm" data-view="weather" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                ${t("seven_day_forecast")}
+              </button>
             </div>
           </div>
 
@@ -1703,7 +1706,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
                 ${t("et0_loss")}
               </span>
-              <strong class="hero-stat-value mono">${et0Value} <span style="font-size:0.72rem;font-weight:600;opacity:0.85;">mm/d</span></strong>
+              <strong class="hero-stat-value mono">${et0Value} <span style="font-size:var(--fs-xs);font-weight:600;opacity:0.85;">mm/d</span></strong>
               <span class="hero-stat-sub">${et0Note}</span>
             </div>
 
